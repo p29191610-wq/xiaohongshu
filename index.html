@@ -37,6 +37,10 @@
   @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
   .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
   @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  @keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg) scale(1.08)}}
+  .bouncecake{display:inline-block;animation:bounceCake .7s ease-in-out infinite}
+  @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+  .shine{position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shineSweep 1.1s ease .55s both;pointer-events:none;border-radius:24px}
   .spark{position:absolute;color:#ffb703;text-shadow:0 0 12px #ffd60a,0 0 26px #ff8fab;animation:twinkle 1.6s ease-out both;line-height:1}
   footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
 </style>
@@ -62,11 +66,17 @@
     <button class="back" id="backbtn" onclick="back()">← 上一题</button>
   </section>
 
+  <!-- 揭晓等待：制造悬念 -->
+  <section id="baking" class="card hidden" style="text-align:center;padding:64px 22px">
+    <div style="font-size:84px" class="bouncecake">🧁</div>
+    <p style="font-size:20px;font-weight:700;margin-top:18px">正在烘焙你的小蛋糕人格…</p>
+    <p class="tip">奶油打发中 · 樱桃摆放中 · 星星撒落中 ✨</p>
+  </section>
   <!-- 结果页：第一屏就是可直接长按保存/转发的海报图 -->
   <section id="result" class="hidden">
     <div id="posterwrap" style="position:relative">
       <img id="posterimg" alt="我的小蛋糕人格海报" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(217,108,133,.35);display:block">
-      <div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+      <div class="shine"></div><div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
     </div>
     <p class="tip" style="margin-top:12px">👆 长按图片就能保存 / 发给朋友</p>
     <button class="btn" onclick="sharePoster()">✨ 分享此卡片给朋友 ✨</button>
@@ -148,7 +158,7 @@ function showResult(){
   finalResult=best;
   const match=Math.max(86,Math.min(99,Math.round(99-Math.sqrt(bestDist)/4)));
   document.getElementById('quiz').classList.add('hidden');
-  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('baking').classList.remove('hidden');window.scrollTo(0,0);
   document.getElementById('rname').textContent=best.name;
   finalMatch=match;
   document.getElementById('rquote').textContent=best.quote;
@@ -156,8 +166,7 @@ function showResult(){
   document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
     return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
   }).join("");
-  drawPoster();
-  window.scrollTo(0,0);
+  setTimeout(function(){document.getElementById('baking').classList.add('hidden');document.getElementById('result').classList.remove('hidden');drawPoster();confettiBurst();window.scrollTo(0,0);},1400);
 }
 function restart(){idx=0;answers=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
 function drawPoster(){
@@ -237,6 +246,18 @@ function copyShareText(){
   else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
   const b=document.getElementById('copybtn');b.textContent='已复制 ✓ 去发圈吧';
   setTimeout(()=>b.textContent='复制发圈文案',2000);
+}
+function confettiBurst(){
+  const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  cv.width=innerWidth*2;cv.height=innerHeight*2;document.body.appendChild(cv);
+  const x=cv.getContext('2d'),cols=['#ff8fab','#ffb26b','#ffd60a','#b9fbc0','#d8bbff','#ff5d8f'],glyphs=['✦','★','💖','✨'];
+  const ps=[];for(let i=0;i<130;i++){const side=i%2?0:cv.width;ps.push({x:side,y:cv.height*0.75,vx:(side?-1:1)*(4+Math.random()*11),vy:-(13+Math.random()*15),s:12+Math.random()*22,c:cols[i%cols.length],g:Math.random()<0.35?glyphs[i%glyphs.length]:null,r:Math.random()*6.3,vr:(Math.random()-0.5)*0.35});}
+  let t=0;(function tick(){x.clearRect(0,0,cv.width,cv.height);t++;
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.42;p.vx*=0.99;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-t/105);
+      if(p.g){x.font=p.s*1.7+'px sans-serif';x.textAlign='center';x.fillText(p.g,0,0);}
+      else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}x.restore();});
+    if(t<110)requestAnimationFrame(tick);else cv.remove();})();
 }
 function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function wrapText(x,text,cx,y,maxW,lh){
