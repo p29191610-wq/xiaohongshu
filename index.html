@@ -78,7 +78,7 @@
       <img id="posterimg" alt="我的小蛋糕人格海报" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(217,108,133,.35);display:block">
       <div class="shine"></div><div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
     </div>
-    <p class="tip" style="margin-top:12px">👆 长按图片就能保存 / 发给朋友</p>
+    <p class="tip" style="margin-top:12px" id="sharetip">👆 长按图片就能保存 / 发给朋友</p>
     <button class="btn" onclick="sharePoster()">✨ 分享此卡片给朋友 ✨</button>
     <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
     <div class="card" style="margin-top:18px">
@@ -208,6 +208,9 @@ function drawPoster(){
   x.fillText('你是哪种小蛋糕？小红书搜「舒芙蕾」测同款',540,1345);
   document.getElementById('posterimg').src=c.toDataURL('image/png');
   c.toBlob(function(b){posterBlob=b;},'image/png');
+  if(/MicroMessenger|xiaohongshu/i.test(navigator.userAgent)){
+    document.getElementById('sharetip').textContent='👆 在微信/小红书里，长按卡片转发最快';
+  }
   const wrap=document.getElementById('posterwrap');
   wrap.classList.remove('reveal');void wrap.offsetWidth;wrap.classList.add('reveal');
   const sp=document.getElementById('sparkles');sp.innerHTML='';
@@ -225,25 +228,44 @@ function shareText(){
   const r=finalResult;
   return '我测出来是「'+r.name+'」'+r.emoji+' 只有'+r.rarity+'%的人是同款！'+r.slogan+' 我的绝配是'+r.cp+'，快来测测你是哪种小蛋糕🍰 #小蛋糕人格测试';
 }
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);background:rgba(74,52,40,.92);color:#fff;padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;z-index:100;opacity:0;transition:all .35s;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(t);}
+  t.textContent=msg;requestAnimationFrame(()=>{t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';});
+  clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)';},2600);
+}
 async function sharePoster(){
   const text=shareText();
-  try{
-    if(posterBlob && navigator.canShare){
-      const file=new File([posterBlob],'小蛋糕人格-'+finalResult.name+'.png',{type:'image/png'});
-      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text});return;}
-    }
-    if(navigator.share){await navigator.share({text:text,url:location.href});return;}
-    throw new Error('no share');
-  }catch(e){
-    if(e && e.name==='AbortError')return;
-    copyShareText();
-    alert('已复制文案，长按上面的海报图保存后，配上文案发出去就行啦');
+  // 确保图片文件就绪
+  if(!posterBlob){
+    try{const res=await fetch(document.getElementById('posterimg').src);posterBlob=await res.blob();}catch(e){}
   }
+  const file=posterBlob?new File([posterBlob],'小蛋糕人格-'+finalResult.name+'.png',{type:'image/png'}):null;
+  // 依次尝试：图片+文案 → 只图片 → 文案+链接，任一成功直接弹系统分享面板
+  const tries=[];
+  if(file)tries.push({files:[file],text:text});
+  if(file)tries.push({files:[file]});
+  tries.push({text:text,url:location.href});
+  tries.push({text:text});
+  if(navigator.share){
+    for(const data of tries){
+      try{
+        if(data.files && navigator.canShare && !navigator.canShare(data))continue;
+        await navigator.share(data);return;
+      }catch(e){if(e&&e.name==='AbortError')return;}
+    }
+  }
+  // 系统分享不可用（多为微信/小红书内置浏览器拦截）：复制文案+轻提示，不再弹提示框
+  copyShareText(true);
+  toast('文案已复制 ✓ 长按卡片保存，配文案发出去');
 }
-function copyShareText(){
+function copyShareText(silent){
   const t=shareText();
   if(navigator.clipboard){navigator.clipboard.writeText(t);}
   else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  if(!silent)toast('文案已复制 ✓ 去发圈吧');
   const b=document.getElementById('copybtn');b.textContent='已复制 ✓ 去发圈吧';
   setTimeout(()=>b.textContent='复制发圈文案',2000);
 }
