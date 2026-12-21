@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测测你是哪种小蛋糕人格</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff6ec,#ffe9f0 55%,#f3eaff);min-height:100vh;color:#4a3428}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .card{background:rgba(255,255,255,.88);border-radius:24px;padding:28px 22px;box-shadow:0 12px 36px rgba(190,120,90,.18)}
+  h1{font-size:30px;line-height:1.35;text-align:center}
+  .sub{text-align:center;color:#9a7a68;margin:14px 0 6px;line-height:1.7;font-size:15px}
+  .badge{display:block;width:max-content;margin:0 auto 16px;background:#ff8fab;color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;background:linear-gradient(90deg,#ff8fab,#ffb26b);color:#fff;cursor:pointer;margin-top:18px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:#d96c85;border:2px solid #ffc2d1}
+  input{width:100%;padding:15px;border:2px solid #ffd6c2;border-radius:14px;font-size:16px;text-align:center;outline:none;background:#fffdf9}
+  .tip{text-align:center;color:#b08d7a;font-size:13px;margin-top:14px;line-height:1.7}
+  .bar{height:10px;background:#ffe3d3;border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fab,#ffb26b);border-radius:999px;transition:width .3s}
+  .qno{color:#d96c85;font-weight:700;font-size:14px;margin-bottom:10px}
+  .q{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:20px}
+  .opt{display:block;width:100%;text-align:left;background:#fffdf9;border:2px solid #ffe0cc;border-radius:16px;padding:15px 16px;font-size:16px;line-height:1.5;margin-bottom:12px;cursor:pointer;color:#4a3428}
+  .opt:active{border-color:#ff8fab;background:#fff0f4}
+  .back{background:none;border:0;color:#b08d7a;font-size:14px;cursor:pointer;margin-top:4px}
+  .emoji{font-size:76px;text-align:center;line-height:1.2}
+  .rname{font-size:32px;font-weight:800;text-align:center;margin:6px 0}
+  .match{text-align:center;color:#d96c85;font-weight:700;font-size:17px}
+  .quote{text-align:center;font-size:17px;line-height:1.7;margin:16px 4px;color:#6b4a38}
+  .dim{margin:13px 0}
+  .dim label{display:flex;justify-content:space-between;font-size:14px;color:#8a6752;margin-bottom:5px}
+  .dim .track{height:9px;background:#ffe9dd;border-radius:999px;overflow:hidden}
+  .dim .fill{height:100%;background:linear-gradient(90deg,#ffb26b,#ff8fab);border-radius:999px}
+  .desc{line-height:1.85;font-size:15px;color:#6b4a38;margin-top:16px}
+  .hidden{display:none}
+  footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 解锁页 -->
+  <section id="lock" class="card">
+    <span class="badge">16 道题 · 3 分钟 · 8 种结果</span>
+    <h1>测测你是哪种<br>小蛋糕人格 🍰</h1>
+    <p class="sub">是软乎乎的舒芙蕾，还是反差感拉满的黑森林？<br>凭第一感觉选，测完生成你的专属海报。</p>
+    <input id="code" placeholder="输入购买后收到的口令" autocomplete="off">
+    <button class="btn" onclick="unlock()">开始测试</button>
+    <p class="tip" id="locktip">口令在订单私信里，复制粘贴即可</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="card hidden">
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="qno" id="qno"></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backbtn" onclick="back()">← 上一题</button>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" class="card hidden">
+    <div class="emoji" id="remoji"></div>
+    <div class="rname" id="rname"></div>
+    <div class="match" id="rmatch"></div>
+    <p class="quote" id="rquote"></p>
+    <div id="dims"></div>
+    <p class="desc" id="rdesc"></p>
+    <button class="btn" onclick="savePoster()">保存我的结果海报</button>
+    <button class="btn ghost" onclick="restart()">再测一次</button>
+    <p class="tip">把海报发给朋友，看看你们是不是绝配下午茶组合 ☕</p>
+  </section>
+  <footer>本测试为趣味娱乐与自我探索，不构成心理测评或任何专业建议。<br>© 舒芙蕾的小蛋糕测试</footer>
+</div>
+<canvas id="poster" width="1080" height="1440" class="hidden"></canvas>
+<script>
+// 正式售卖前把口令改成你自己的，并同步到自动发货文案
+const ACCESS_CODE = "CAKE2026";
+const DIMS = ["甜度","松弛感","社交力","行动力","治愈力","反差感"];
+// 每题 4 个选项，每个选项给 6 个维度加分 [甜,松,社,行,治,反]
+const QS = [
+ ["周末终于没安排了，你最想？",[["睡到自然醒，窝着刷剧吃零食",[3,4,0,0,3,0]],["约朋友探店打卡新开的店",[3,1,4,2,1,0]],["列个清单，把拖延的事清掉",[0,0,0,4,1,1]],["说走就走，去没去过的地方",[1,2,2,3,0,4]]]],
+ ["朋友发来一张糊得看不清的自拍，你回？",[["哈哈哈这什么鬼，表情包轰炸",[3,2,4,1,0,2]],["认真夸：氛围感拉满了",[4,1,3,0,3,0]],["发一张自己更糊的回去",[2,3,3,1,0,4]],["问她在哪拍的，想去同款",[1,1,2,3,0,1]]]],
+ ["群里突然冷场了，你会？",[["发个搞笑视频救场",[3,2,4,2,1,1]],["默默潜水，等别人说话",[0,4,0,0,2,1]],["抛个新话题带节奏",[1,1,4,3,0,1]],["私聊关系最好的人吐槽",[2,2,1,0,3,2]]]],
+ ["遇到不开心的事，你的第一反应？",[["吃点甜的，立刻好一半",[4,2,0,1,3,0]],["找人倾诉，说出来就好",[2,1,4,1,2,0]],["自己消化，复盘问题在哪",[0,2,0,3,1,2]],["去运动/出门走走换心情",[1,3,0,4,2,1]]]],
+ ["选一份下午茶，你最心动？",[["云朵一样软的舒芙蕾",[4,4,0,0,3,0]],["层次丰富的抹茶千层",[1,2,1,1,2,2]],["酸酸甜甜的柠檬挞",[2,1,2,2,0,4]],["经典浓郁的黑森林",[1,1,1,1,1,4]]]],
+ ["工作中被临时加了个活，你？",[["嘴上抱怨，手上已经开始干了",[1,1,1,4,0,2]],["先排优先级，谈好截止时间",[0,2,1,4,0,0]],["找同事一起分担，顺便聊天",[2,1,4,2,1,0]],["表面淡定，内心已经演完小剧场",[1,2,0,2,0,4]]]],
+ ["你理想中的房间是？",[["奶油色系，抱枕堆满床",[4,4,0,0,4,0]],["极简干净，东西各归其位",[0,3,0,2,1,1]],["贴满照片和旅行纪念品",[2,1,3,1,1,3]],["有个专属角落放爱好装备",[1,2,0,3,2,2]]]],
+ ["朋友过生日，你送礼物的风格？",[["提前很久就开始准备惊喜",[3,0,3,4,2,0]],["选实用又好看的，绝不出错",[1,2,2,2,2,0]],["亲手做点什么，心意拉满",[4,1,2,3,3,1]],["直接发红包并附走心小作文",[2,3,2,1,2,3]]]],
+ ["看到好看的晚霞，你会？",[["停下来拍一百张，挑一张发圈",[3,2,3,1,2,0]],["静静看完，记在心里",[1,4,0,0,4,1]],["立刻喊朋友一起看",[2,1,4,2,1,0]],["想起某段回忆，开始 emo",[1,2,0,0,2,4]]]],
+ ["你做决定靠什么？",[["感觉对了就冲",[2,2,1,4,0,3]],["列 pros and cons 分析",[0,1,0,3,0,1]],["问一圈朋友的意见",[2,1,4,1,1,0]],["拖到最后一刻，靠直觉拍板",[1,4,0,1,0,3]]]],
+ ["在新环境里，你通常？",[["很快和大家打成一片",[3,1,4,2,1,0]],["先观察，熟了才放开",[1,3,1,0,2,3]],["主动找事做，刷存在感靠实力",[0,0,2,4,0,1]],["自带气场，别人主动来搭话",[1,2,2,1,0,4]]]],
+ ["你的手机相册里最多的是？",[["美食和甜品",[4,2,1,0,3,0]],["朋友的丑照和表情包",[3,2,4,1,0,2]],["风景和天空",[1,4,0,0,4,1]],["截图：待办、灵感、好句",[0,1,0,4,0,1]]]],
+ ["如果有一天假期突然多出来，你？",[["宅家回血，谁也别找我",[2,4,0,0,4,1]],["约人吃饭逛街一条龙",[3,0,4,2,1,0]],["学个新技能/推进副业",[0,0,0,4,0,2]],["去个小众地方探险",[1,2,1,3,0,4]]]],
+ ["别人对你的第一印象和真实的你？",[["表里如一，就是这么甜",[4,2,3,1,3,0]],["看着高冷，熟了是话痨",[2,2,3,0,1,4]],["看着随和，其实很有主见",[1,2,2,3,1,3]],["看着靠谱，其实有点迷糊",[3,3,2,1,2,3]]]],
+ ["选一句最像你的口头禅？",[["“先吃点甜的再说”",[4,3,1,1,3,0]],["“没事，我来”",[1,1,2,4,2,0]],["“哈哈哈哈救命”",[3,2,4,1,0,2]],["“让我想想”",[0,3,0,2,1,2]]]],
+ ["你希望朋友怎么形容你？",[["和她在一起就很放松",[3,4,2,0,4,0]],["有她在，事情准能成",[0,1,2,4,1,0]],["开心果，气氛担当",[3,1,4,2,1,1]],["宝藏女孩，越挖越有",[2,2,2,1,1,4]]]]
+];
+const RESULTS = [
+ {name:"舒芙蕾人格",emoji:"🍮",quote:"“软乎乎不是没脾气，是把温柔留给了对的人。”",profile:[95,90,55,35,90,30],desc:"你像刚出炉的舒芙蕾，蓬松、治愈、自带让人放松的气场。朋友心情不好第一个想到你，因为和你待着不用设防。你的小课题是：别总把别人的情绪放在自己前面，偶尔也要为自己留一块完整的蛋糕。"},
+ {name:"提拉米苏人格",emoji:"☕",quote:"“表面云淡风轻，内里层次分明。”",profile:[60,65,60,70,60,75],desc:"你像提拉米苏，甜里带一点苦，清醒又浪漫。你做事有分寸，感情里不黏人，是朋友眼中“很稳”的存在。你的小课题是：偶尔把心事说出口，咖啡味的苦不用一个人咽。"},
+ {name:"巴斯克人格",emoji:"🧀",quote:"“外表焦香粗糙，内心细腻柔软。”",profile:[55,70,45,65,70,80],desc:"你像巴斯克芝士蛋糕，不修边幅却越品越香。你不爱表演，真实就是你的魅力，熟人局里你是最靠谱的那个。你的小课题是：别总觉得自己“不够精致”，你的质感懂的人自然懂。"},
+ {name:"马卡龙人格",emoji:"🌈",quote:"“走到哪里，哪里就有颜色。”",profile:[85,45,95,60,50,55],desc:"你像马卡龙，色彩明亮、社交力拉满，是气氛组的灵魂人物。你分享欲强、笑点低，和你出门永远不会无聊。你的小课题是：热闹之后给自己留一点安静充电的时间。"},
+ {name:"抹茶千层人格",emoji:"🍵",quote:"“一层一层，慢慢来比较快。”",profile:[40,80,40,60,75,45],desc:"你像抹茶千层，清爽克制、条理分明。你喜欢把事情一层层理顺，不慌不忙却总能交付。你的小课题是：计划之外的小意外，也可能是生活的糖霜。"},
+ {name:"黑森林人格",emoji:"🍒",quote:"“神秘是我的保护色，热烈是我的底色。”",profile:[45,50,40,55,45,95],desc:"你像黑森林蛋糕，深邃、有故事感，反差拉满。初见觉得你高冷，熟了才发现你梗多又重情。你的小课题是：不用等完全信任才展示真实，适度打开会吸引同频的人。"},
+ {name:"柠檬挞人格",emoji:"🍋",quote:"“酸甜直接，从不拐弯抹角。”",profile:[60,40,70,85,40,70],desc:"你像柠檬挞，清爽犀利、行动力强。你的直率是朋友的清醒剂，拖延症在你面前无处遁形。你的小课题是：提建议时多加一勺糖，效果会翻倍。"},
+ {name:"草莓大福人格",emoji:"🍓",quote:"“糯叽叽的外表，藏着一颗果断的心。”",profile:[90,60,75,70,80,50],desc:"你像草莓大福，软糯可爱却很有主见。你既能撒娇也能扛事，是朋友眼中“甜酷”本酷。你的小课题是：不用事事都自己扛，示弱也是一种可爱。"}
+];
+let idx=0, answers=[];
+function unlock(){
+  const v=document.getElementById('code').value.trim().toUpperCase();
+  if(v===ACCESS_CODE){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+  else{document.getElementById('locktip').textContent="口令不对哦，检查一下订单私信里的口令再试";document.getElementById('locktip').style.color="#d96c85";}
+}
+function render(){
+  document.getElementById('prog').style.width=(idx/QS.length*100)+"%";
+  document.getElementById('qno').textContent="第 "+(idx+1)+" / "+QS.length+" 题";
+  document.getElementById('qtext').textContent=QS[idx][0];
+  const box=document.getElementById('opts');box.innerHTML="";
+  QS[idx][1].forEach(function(o,i){
+    const b=document.createElement('button');b.className='opt';b.textContent="ABCD"[i]+"．"+o[0];
+    b.onclick=function(){answers[idx]=i;idx++;idx<QS.length?render():showResult();};
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').style.visibility=idx===0?"hidden":"visible";
+}
+function back(){if(idx>0){idx--;render();}}
+let finalResult=null, finalDims=[];
+function showResult(){
+  const sum=[0,0,0,0,0,0];
+  answers.forEach(function(a,i){QS[i][1][a][1].forEach(function(v,d){sum[d]+=v;});});
+  const max=QS.length*4;
+  finalDims=sum.map(function(v){return Math.min(98,Math.round(35+v/max*63));});
+  let best=null,bestDist=1e9;
+  RESULTS.forEach(function(r){
+    let dist=0;r.profile.forEach(function(p,d){dist+=Math.pow(p-finalDims[d],2);});
+    if(dist<bestDist){bestDist=dist;best=r;}
+  });
+  finalResult=best;
+  const match=Math.max(86,Math.min(99,Math.round(99-Math.sqrt(bestDist)/4)));
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('remoji').textContent=best.emoji;
+  document.getElementById('rname').textContent=best.name;
+  document.getElementById('rmatch').textContent="匹配度 "+match+"%";
+  document.getElementById('rquote').textContent=best.quote;
+  document.getElementById('rdesc').textContent=best.desc;
+  document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
+    return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
+  }).join("");
+  window.scrollTo(0,0);
+}
+function restart(){idx=0;answers=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function savePoster(){
+  const c=document.getElementById('poster'),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1440);g.addColorStop(0,'#fff6ec');g.addColorStop(.55,'#ffe9f0');g.addColorStop(1,'#f3eaff');
+  x.fillStyle=g;x.fillRect(0,0,1080,1440);
+  x.fillStyle='rgba(255,255,255,.9)';roundRect(x,70,90,940,1180,48);x.fill();
+  x.textAlign='center';x.fillStyle='#d96c85';x.font='600 40px sans-serif';
+  x.fillText('测测你是哪种小蛋糕人格',540,200);
+  x.font='190px sans-serif';x.fillText(finalResult.emoji,540,450);
+  x.fillStyle='#4a3428';x.font='800 84px sans-serif';x.fillText(finalResult.name,540,580);
+  x.fillStyle='#d96c85';x.font='700 44px sans-serif';x.fillText(document.getElementById('rmatch').textContent,540,655);
+  x.fillStyle='#6b4a38';x.font='42px sans-serif';
+  wrapText(x,finalResult.quote,540,745,820,60);
+  let y=920;x.textAlign='left';
+  DIMS.forEach(function(d,i){
+    x.fillStyle='#8a6752';x.font='36px sans-serif';x.fillText(d,150,y);
+    x.fillStyle='#ffe9dd';roundRect(x,330,y-30,560,26,13);x.fill();
+    x.fillStyle='#ff8fab';roundRect(x,330,y-30,560*finalDims[i]/100,26,13);x.fill();
+    x.fillStyle='#8a6752';x.fillText(finalDims[i],915,y);y+=72;
+  });
+  x.textAlign='center';x.fillStyle='#c4a48f';x.font='32px sans-serif';
+  x.fillText('趣味娱乐 · 舒芙蕾的小蛋糕测试',540,1365);
+  const a=document.createElement('a');a.download='小蛋糕人格-'+finalResult.name+'.png';a.href=c.toDataURL('image/png');a.click();
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapText(x,text,cx,y,maxW,lh){
+  let line='',lines=[];
+  for(const ch of text){if(x.measureText(line+ch).width>maxW){lines.push(line);line=ch;}else line+=ch;}
+  lines.push(line);lines.forEach(function(l,i){x.fillText(l,cx,y+i*lh);});
+}
+</script>
+</body>
+</html>
