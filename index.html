@@ -58,17 +58,19 @@
     <button class="back" id="backbtn" onclick="back()">← 上一题</button>
   </section>
 
-  <!-- 结果页 -->
-  <section id="result" class="card hidden">
-    <div class="emoji" id="remoji"></div>
-    <div class="rname" id="rname"></div>
-    <div class="match" id="rmatch"></div>
-    <p class="quote" id="rquote"></p>
-    <div id="dims"></div>
-    <p class="desc" id="rdesc"></p>
-    <button class="btn" onclick="savePoster()">保存我的结果海报</button>
-    <button class="btn ghost" onclick="restart()">再测一次</button>
-    <p class="tip">把海报发给朋友，看看你们是不是绝配下午茶组合 ☕</p>
+  <!-- 结果页：第一屏就是可直接长按保存/转发的海报图 -->
+  <section id="result" class="hidden">
+    <img id="posterimg" alt="我的小蛋糕人格海报" style="width:100%;border-radius:24px;box-shadow:0 12px 36px rgba(190,120,90,.25);display:block">
+    <p class="tip" style="margin-top:12px">👆 长按图片就能保存 / 发给朋友</p>
+    <button class="btn" onclick="sharePoster()">一键分享给朋友</button>
+    <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
+    <div class="card" style="margin-top:18px">
+      <div class="rname" id="rname" style="font-size:24px"></div>
+      <p class="quote" id="rquote"></p>
+      <div id="dims"></div>
+      <p class="desc" id="rdesc"></p>
+      <button class="btn ghost" onclick="restart()">再测一次</button>
+    </div>
   </section>
   <footer>本测试为趣味娱乐与自我探索，不构成心理测评或任何专业建议。<br>© 舒芙蕾的小蛋糕测试</footer>
 </div>
@@ -97,14 +99,14 @@ const QS = [
  ["你希望朋友怎么形容你？",[["和她在一起就很放松",[3,4,2,0,4,0]],["有她在，事情准能成",[0,1,2,4,1,0]],["开心果，气氛担当",[3,1,4,2,1,1]],["宝藏女孩，越挖越有",[2,2,2,1,1,4]]]]
 ];
 const RESULTS = [
- {name:"舒芙蕾人格",emoji:"🍮",quote:"“软乎乎不是没脾气，是把温柔留给了对的人。”",profile:[95,90,55,35,90,30],desc:"你像刚出炉的舒芙蕾，蓬松、治愈、自带让人放松的气场。朋友心情不好第一个想到你，因为和你待着不用设防。你的小课题是：别总把别人的情绪放在自己前面，偶尔也要为自己留一块完整的蛋糕。"},
- {name:"提拉米苏人格",emoji:"☕",quote:"“表面云淡风轻，内里层次分明。”",profile:[60,65,60,70,60,75],desc:"你像提拉米苏，甜里带一点苦，清醒又浪漫。你做事有分寸，感情里不黏人，是朋友眼中“很稳”的存在。你的小课题是：偶尔把心事说出口，咖啡味的苦不用一个人咽。"},
- {name:"巴斯克人格",emoji:"🧀",quote:"“外表焦香粗糙，内心细腻柔软。”",profile:[55,70,45,65,70,80],desc:"你像巴斯克芝士蛋糕，不修边幅却越品越香。你不爱表演，真实就是你的魅力，熟人局里你是最靠谱的那个。你的小课题是：别总觉得自己“不够精致”，你的质感懂的人自然懂。"},
- {name:"马卡龙人格",emoji:"🌈",quote:"“走到哪里，哪里就有颜色。”",profile:[85,45,95,60,50,55],desc:"你像马卡龙，色彩明亮、社交力拉满，是气氛组的灵魂人物。你分享欲强、笑点低，和你出门永远不会无聊。你的小课题是：热闹之后给自己留一点安静充电的时间。"},
- {name:"抹茶千层人格",emoji:"🍵",quote:"“一层一层，慢慢来比较快。”",profile:[40,80,40,60,75,45],desc:"你像抹茶千层，清爽克制、条理分明。你喜欢把事情一层层理顺，不慌不忙却总能交付。你的小课题是：计划之外的小意外，也可能是生活的糖霜。"},
- {name:"黑森林人格",emoji:"🍒",quote:"“神秘是我的保护色，热烈是我的底色。”",profile:[45,50,40,55,45,95],desc:"你像黑森林蛋糕，深邃、有故事感，反差拉满。初见觉得你高冷，熟了才发现你梗多又重情。你的小课题是：不用等完全信任才展示真实，适度打开会吸引同频的人。"},
- {name:"柠檬挞人格",emoji:"🍋",quote:"“酸甜直接，从不拐弯抹角。”",profile:[60,40,70,85,40,70],desc:"你像柠檬挞，清爽犀利、行动力强。你的直率是朋友的清醒剂，拖延症在你面前无处遁形。你的小课题是：提建议时多加一勺糖，效果会翻倍。"},
- {name:"草莓大福人格",emoji:"🍓",quote:"“糯叽叽的外表，藏着一颗果断的心。”",profile:[90,60,75,70,80,50],desc:"你像草莓大福，软糯可爱却很有主见。你既能撒娇也能扛事，是朋友眼中“甜酷”本酷。你的小课题是：不用事事都自己扛，示弱也是一种可爱。"}
+ {name:"舒芙蕾人格",rarity:7,tags:["治愈系天花板","软乎乎","人间小太阳"],slogan:"全世界都在催我长大，只有我还软乎乎的。",cp:"马卡龙人格",emoji:"🍮",quote:"“软乎乎不是没脾气，是把温柔留给了对的人。”",profile:[95,90,55,35,90,30],desc:"你像刚出炉的舒芙蕾，蓬松、治愈、自带让人放松的气场。朋友心情不好第一个想到你，因为和你待着不用设防。你的小课题是：别总把别人的情绪放在自己前面，偶尔也要为自己留一块完整的蛋糕。"},
+ {name:"提拉米苏人格",rarity:14,tags:["清醒浪漫","层次感","稳得一批"],slogan:"甜里带一点苦，清醒得刚刚好。",cp:"草莓大福人格",emoji:"☕",quote:"“表面云淡风轻，内里层次分明。”",profile:[60,65,60,70,60,75],desc:"你像提拉米苏，甜里带一点苦，清醒又浪漫。你做事有分寸，感情里不黏人，是朋友眼中“很稳”的存在。你的小课题是：偶尔把心事说出口，咖啡味的苦不用一个人咽。"},
+ {name:"巴斯克人格",rarity:11,tags:["真实质感","越品越香","靠谱本谱"],slogan:"不精致，但越相处越上头。",cp:"柠檬挞人格",emoji:"🧀",quote:"“外表焦香粗糙，内心细腻柔软。”",profile:[55,70,45,65,70,80],desc:"你像巴斯克芝士蛋糕，不修边幅却越品越香。你不爱表演，真实就是你的魅力，熟人局里你是最靠谱的那个。你的小课题是：别总觉得自己“不够精致”，你的质感懂的人自然懂。"},
+ {name:"马卡龙人格",rarity:16,tags:["气氛组组长","色彩明亮","笑点超低"],slogan:"我一出现，空气都变甜了。",cp:"舒芙蕾人格",emoji:"🌈",quote:"“走到哪里，哪里就有颜色。”",profile:[85,45,95,60,50,55],desc:"你像马卡龙，色彩明亮、社交力拉满，是气氛组的灵魂人物。你分享欲强、笑点低，和你出门永远不会无聊。你的小课题是：热闹之后给自己留一点安静充电的时间。"},
+ {name:"抹茶千层人格",rarity:13,tags:["清爽克制","条理分明","慢慢来"],slogan:"一层一层，把日子过成艺术品。",cp:"黑森林人格",emoji:"🍵",quote:"“一层一层，慢慢来比较快。”",profile:[40,80,40,60,75,45],desc:"你像抹茶千层，清爽克制、条理分明。你喜欢把事情一层层理顺，不慌不忙却总能交付。你的小课题是：计划之外的小意外，也可能是生活的糖霜。"},
+ {name:"黑森林人格",rarity:9,tags:["反差感拉满","神秘","越挖越有"],slogan:"看着高冷，熟了全是梗。",cp:"抹茶千层人格",emoji:"🍒",quote:"“神秘是我的保护色，热烈是我的底色。”",profile:[45,50,40,55,45,95],desc:"你像黑森林蛋糕，深邃、有故事感，反差拉满。初见觉得你高冷，熟了才发现你梗多又重情。你的小课题是：不用等完全信任才展示真实，适度打开会吸引同频的人。"},
+ {name:"柠檬挞人格",rarity:12,tags:["酸甜直接","行动力强","清醒剂"],slogan:"从不拐弯抹角，酸甜都明牌。",cp:"巴斯克人格",emoji:"🍋",quote:"“酸甜直接，从不拐弯抹角。”",profile:[60,40,70,85,40,70],desc:"你像柠檬挞，清爽犀利、行动力强。你的直率是朋友的清醒剂，拖延症在你面前无处遁形。你的小课题是：提建议时多加一勺糖，效果会翻倍。"},
+ {name:"草莓大福人格",rarity:18,tags:["糯叽叽","甜酷本酷","软萌有主见"],slogan:"软糯是外表，果断是底色。",cp:"提拉米苏人格",emoji:"🍓",quote:"“糯叽叽的外表，藏着一颗果断的心。”",profile:[90,60,75,70,80,50],desc:"你像草莓大福，软糯可爱却很有主见。你既能撒娇也能扛事，是朋友眼中“甜酷”本酷。你的小课题是：不用事事都自己扛，示弱也是一种可爱。"}
 ];
 let idx=0, answers=[];
 function unlock(){
@@ -125,7 +127,7 @@ function render(){
   document.getElementById('backbtn').style.visibility=idx===0?"hidden":"visible";
 }
 function back(){if(idx>0){idx--;render();}}
-let finalResult=null, finalDims=[];
+let finalResult=null, finalDims=[], finalMatch=0, posterBlob=null;
 function showResult(){
   const sum=[0,0,0,0,0,0];
   answers.forEach(function(a,i){QS[i][1][a][1].forEach(function(v,d){sum[d]+=v;});});
@@ -142,37 +144,81 @@ function showResult(){
   document.getElementById('result').classList.remove('hidden');
   document.getElementById('remoji').textContent=best.emoji;
   document.getElementById('rname').textContent=best.name;
-  document.getElementById('rmatch').textContent="匹配度 "+match+"%";
+  finalMatch=match;
   document.getElementById('rquote').textContent=best.quote;
   document.getElementById('rdesc').textContent=best.desc;
   document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
     return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
   }).join("");
+  drawPoster();
   window.scrollTo(0,0);
 }
 function restart(){idx=0;answers=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
-function savePoster(){
-  const c=document.getElementById('poster'),x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,1440);g.addColorStop(0,'#fff6ec');g.addColorStop(.55,'#ffe9f0');g.addColorStop(1,'#f3eaff');
+function drawPoster(){
+  const c=document.getElementById('poster'),x=c.getContext('2d'),r=finalResult;
+  const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#fff6ec');g.addColorStop(.55,'#ffe9f0');g.addColorStop(1,'#f3eaff');
   x.fillStyle=g;x.fillRect(0,0,1080,1440);
-  x.fillStyle='rgba(255,255,255,.9)';roundRect(x,70,90,940,1180,48);x.fill();
-  x.textAlign='center';x.fillStyle='#d96c85';x.font='600 40px sans-serif';
-  x.fillText('测测你是哪种小蛋糕人格',540,200);
-  x.font='190px sans-serif';x.fillText(finalResult.emoji,540,450);
-  x.fillStyle='#4a3428';x.font='800 84px sans-serif';x.fillText(finalResult.name,540,580);
-  x.fillStyle='#d96c85';x.font='700 44px sans-serif';x.fillText(document.getElementById('rmatch').textContent,540,655);
-  x.fillStyle='#6b4a38';x.font='42px sans-serif';
-  wrapText(x,finalResult.quote,540,745,820,60);
-  let y=920;x.textAlign='left';
-  DIMS.forEach(function(d,i){
-    x.fillStyle='#8a6752';x.font='36px sans-serif';x.fillText(d,150,y);
-    x.fillStyle='#ffe9dd';roundRect(x,330,y-30,560,26,13);x.fill();
-    x.fillStyle='#ff8fab';roundRect(x,330,y-30,560*finalDims[i]/100,26,13);x.fill();
-    x.fillStyle='#8a6752';x.fillText(finalDims[i],915,y);y+=72;
+  // 装饰小圆点
+  const dots=['#ffc2d1','#ffd6a5','#d8bbff','#b9fbc0'];
+  for(let i=0;i<46;i++){x.fillStyle=dots[i%4];x.globalAlpha=.5;x.beginPath();x.arc((i*197)%1080,(i*311)%1440,7+(i%3)*5,0,7);x.fill();}
+  x.globalAlpha=1;
+  x.fillStyle='rgba(255,255,255,.92)';roundRect(x,64,70,952,1170,52);x.fill();
+  x.textAlign='center';
+  x.fillStyle='#d96c85';x.font='700 42px sans-serif';
+  x.fillText('✨ 我的小蛋糕人格是 ✨',540,185);
+  x.font='300px sans-serif';x.fillText(r.emoji,540,510);
+  x.fillStyle='#4a3428';x.font='800 104px sans-serif';x.fillText(r.name,540,655);
+  // 稀有度徽章
+  x.fillStyle='#ff8fab';roundRect(x,290,695,500,74,37);x.fill();
+  x.fillStyle='#fff';x.font='700 40px sans-serif';
+  x.fillText('只有 '+r.rarity+'% 的人测出同款',540,745);
+  x.fillStyle='#6b4a38';x.font='700 50px sans-serif';
+  wrapText(x,r.slogan,540,865,850,68);
+  // 标签
+  x.font='600 38px sans-serif';
+  const tw=r.tags.map(t=>x.measureText('# '+t).width+56);
+  let tx=540-tw.reduce((a,b)=>a+b,0)/2-16;
+  r.tags.forEach(function(t,i){
+    x.fillStyle='#fff0f4';roundRect(x,tx,960,tw[i],68,34);x.fill();
+    x.strokeStyle='#ffc2d1';x.lineWidth=3;roundRect(x,tx,960,tw[i],68,34);x.stroke();
+    x.fillStyle='#d96c85';x.fillText('# '+t,tx+tw[i]/2,1006);tx+=tw[i]+16;
   });
-  x.textAlign='center';x.fillStyle='#c4a48f';x.font='32px sans-serif';
-  x.fillText('趣味娱乐 · 舒芙蕾的小蛋糕测试',540,1365);
-  const a=document.createElement('a');a.download='小蛋糕人格-'+finalResult.name+'.png';a.href=c.toDataURL('image/png');a.click();
+  // 最高两维大数字
+  const top=DIMS.map((d,i)=>[d,finalDims[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+  x.fillStyle='#4a3428';x.font='800 64px sans-serif';
+  x.fillText(top[0][0]+' '+top[0][1]+'  ·  '+top[1][0]+' '+top[1][1],540,1145);
+  x.fillStyle='#9a7a68';x.font='40px sans-serif';
+  x.fillText('我的绝配是「'+r.cp+'」，快@她来测',540,1215);
+  x.fillStyle='#c4a48f';x.font='36px sans-serif';
+  x.fillText('你是哪种小蛋糕？小红书搜「舒芙蕾」测同款',540,1345);
+  document.getElementById('posterimg').src=c.toDataURL('image/png');
+  c.toBlob(function(b){posterBlob=b;},'image/png');
+}
+function shareText(){
+  const r=finalResult;
+  return '我测出来是「'+r.name+'」'+r.emoji+' 只有'+r.rarity+'%的人是同款！'+r.slogan+' 我的绝配是'+r.cp+'，快来测测你是哪种小蛋糕🍰 #小蛋糕人格测试';
+}
+async function sharePoster(){
+  const text=shareText();
+  try{
+    if(posterBlob && navigator.canShare){
+      const file=new File([posterBlob],'小蛋糕人格-'+finalResult.name+'.png',{type:'image/png'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text});return;}
+    }
+    if(navigator.share){await navigator.share({text:text,url:location.href});return;}
+    throw new Error('no share');
+  }catch(e){
+    if(e && e.name==='AbortError')return;
+    copyShareText();
+    alert('已复制文案，长按上面的海报图保存后，配上文案发出去就行啦');
+  }
+}
+function copyShareText(){
+  const t=shareText();
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  const b=document.getElementById('copybtn');b.textContent='已复制 ✓ 去发圈吧';
+  setTimeout(()=>b.textContent='复制发圈文案',2000);
 }
 function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function wrapText(x,text,cx,y,maxW,lh){
