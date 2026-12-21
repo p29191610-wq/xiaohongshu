@@ -61,9 +61,8 @@
       <div style="flex:1;background:#fff6ec;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e08a3c">💎 稀有度评级</div>
       <div style="flex:1;background:#f3eaff;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#8a6fd6">💞 绝配组合</div>
     </div>
-    <input id="code" placeholder="输入购买后收到的口令" autocomplete="off">
-    <button class="btn" onclick="unlock()">开始测试</button>
-    <p class="tip" id="locktip">口令在订单私信里，复制粘贴即可</p>
+    <button class="btn" onclick="unlock()">开始测试 🍰</button>
+    <p class="tip" id="locktip">16 道题凭第一感觉选，约 3 分钟揭晓</p>
   </section>
 
   <!-- 答题页 -->
@@ -142,11 +141,7 @@ const bg=document.getElementById('floatbg'),ems=['🍰','🧁','🍓','✨','�
 for(let i=0;i<14;i++){const e=document.createElement('span');e.textContent=ems[i%ems.length];
 e.style.cssText='position:absolute;opacity:.35;animation:floatUp '+(9+Math.random()*8)+'s linear infinite;animation-delay:-'+(Math.random()*10)+'s;left:'+(Math.random()*96)+'%;top:105%;font-size:'+(18+Math.random()*26)+'px';
 bg.appendChild(e);}})();
-function unlock(){
-  const v=document.getElementById('code').value.trim().toUpperCase();
-  if(v===ACCESS_CODE){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
-  else{document.getElementById('locktip').textContent="口令不对哦，检查一下订单私信里的口令再试";document.getElementById('locktip').style.color="#d96c85";}
-}
+function unlock(){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
 function render(){
   document.getElementById('prog').style.width=(idx/QS.length*100)+"%";
   document.getElementById('qno').textContent="第 "+(idx+1)+" / "+QS.length+" 题";
