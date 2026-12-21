@@ -37,6 +37,7 @@
   @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
   .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
   @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  @keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg)}}
   @keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg) scale(1.08)}}
   .bouncecake{display:inline-block;animation:bounceCake .7s ease-in-out infinite}
   @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
@@ -46,12 +47,20 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="floatbg" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0"></div>
+<div class="wrap" style="position:relative;z-index:1">
   <!-- 解锁页 -->
   <section id="lock" class="card">
     <span class="badge">16 道题 · 3 分钟 · 8 种结果</span>
     <h1>测测你是哪种<br>小蛋糕人格 🍰</h1>
-    <p class="sub">是软乎乎的舒芙蕾，还是反差感拉满的黑森林？<br>凭第一感觉选，测完生成你的专属海报。</p>
+    <p class="sub">是软乎乎的舒芙蕾，还是反差感拉满的黑森林？<br>凭第一感觉选，揭晓你的专属小蛋糕卡 ✨</p>
+    <div style="display:flex;justify-content:space-between;font-size:34px;margin:16px 2px 4px"><span>🍮</span><span>☕</span><span>🧀</span><span>🌈</span><span>🍵</span><span>🍒</span><span>🍋</span><span>🍓</span></div>
+    <p class="tip" style="margin-top:2px">舒芙蕾 · 提拉米苏 · 巴斯克 · 马卡龙<br>抹茶千层 · 黑森林 · 柠檬挞 · 草莓大福</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <div style="flex:1;background:#fff0f4;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#d96c85">🎴 专属揭晓卡</div>
+      <div style="flex:1;background:#fff6ec;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e08a3c">💎 稀有度评级</div>
+      <div style="flex:1;background:#f3eaff;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#8a6fd6">💞 绝配组合</div>
+    </div>
     <input id="code" placeholder="输入购买后收到的口令" autocomplete="off">
     <button class="btn" onclick="unlock()">开始测试</button>
     <p class="tip" id="locktip">口令在订单私信里，复制粘贴即可</p>
@@ -86,6 +95,7 @@
       <p class="quote" id="rquote"></p>
       <div id="dims"></div>
       <p class="desc" id="rdesc"></p>
+      <div id="collect" style="background:#fff6ec;border-radius:16px;padding:14px;margin-top:16px;text-align:center;line-height:1.9"></div>
       <button class="btn ghost" onclick="restart()">再测一次</button>
     </div>
   </section>
@@ -126,6 +136,10 @@ const RESULTS = [
  {name:"草莓大福人格",rarity:7,tags:["糯叽叽","甜酷本酷","软萌有主见"],slogan:"软糯是外表，果断是底色。",cp:"提拉米苏人格",emoji:"🍓",quote:"“糯叽叽的外表，藏着一颗果断的心。”",profile:[90,60,75,70,80,50],desc:"你像草莓大福，软糯可爱却很有主见。你既能撒娇也能扛事，是朋友眼中“甜酷”本酷。你的小课题是：不用事事都自己扛，示弱也是一种可爱。"}
 ];
 let idx=0, answers=[];
+(function(){const bg=document.getElementById('floatbg'),ems=['🍰','🧁','🍓','✨','🍒','🌸'];
+for(let i=0;i<14;i++){const e=document.createElement('span');e.textContent=ems[i%ems.length];
+e.style.cssText='position:absolute;opacity:.35;animation:floatUp '+(9+Math.random()*8)+'s linear infinite;animation-delay:-'+(Math.random()*10)+'s;left:'+(Math.random()*96)+'%;top:105%;font-size:'+(18+Math.random()*26)+'px';
+bg.appendChild(e);}})();
 function unlock(){
   const v=document.getElementById('code').value.trim().toUpperCase();
   if(v===ACCESS_CODE){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
@@ -138,7 +152,7 @@ function render(){
   const box=document.getElementById('opts');box.innerHTML="";
   QS[idx][1].forEach(function(o,i){
     const b=document.createElement('button');b.className='opt';b.textContent="ABCD"[i]+"．"+o[0];
-    b.onclick=function(){answers[idx]=i;idx++;idx<QS.length?render():showResult();};
+    b.onclick=function(){if(b.dataset.done)return;b.dataset.done=1;b.style.borderColor='#ff8fab';b.style.background='#fff0f4';b.style.transform='scale(.98)';answers[idx]=i;setTimeout(function(){idx++;idx<QS.length?render():showResult();},190);};
     box.appendChild(b);
   });
   document.getElementById('backbtn').style.visibility=idx===0?"hidden":"visible";
@@ -163,6 +177,13 @@ function showResult(){
   finalMatch=match;
   document.getElementById('rquote').textContent=best.quote;
   document.getElementById('rdesc').textContent=best.desc;
+  try{
+    const key='cake-collection';let got=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!got.includes(best.name))got.push(best.name);
+    localStorage.setItem(key,JSON.stringify(got));
+    const lucky=['草莓大福','舒芙蕾','马卡龙','柠檬挞','巴斯克','抹茶千层','黑森林','提拉米苏'][new Date().getDate()%8];
+    document.getElementById('collect').innerHTML='<b>🎴 小蛋糕图鉴已解锁 '+got.length+' / 8</b><br><span style="font-size:26px;letter-spacing:6px">'+RESULTS.map(r=>got.includes(r.name)?r.emoji:'❔').join('')+'</span><br><span style="color:#9a7a68;font-size:14px">今日幸运甜品：'+lucky+' · 集齐8种召唤神龙（并没有）</span>';
+  }catch(e){}
   document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
     return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
   }).join("");
