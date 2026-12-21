@@ -34,6 +34,10 @@
   .dim .fill{height:100%;background:linear-gradient(90deg,#ffb26b,#ff8fab);border-radius:999px}
   .desc{line-height:1.85;font-size:15px;color:#6b4a38;margin-top:16px}
   .hidden{display:none}
+  @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
+  .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
+  @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  .spark{position:absolute;color:#ffb703;text-shadow:0 0 12px #ffd60a,0 0 26px #ff8fab;animation:twinkle 1.6s ease-out both;line-height:1}
   footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
 </style>
 </head>
@@ -60,9 +64,12 @@
 
   <!-- 结果页：第一屏就是可直接长按保存/转发的海报图 -->
   <section id="result" class="hidden">
-    <img id="posterimg" alt="我的小蛋糕人格海报" style="width:100%;border-radius:24px;box-shadow:0 12px 36px rgba(190,120,90,.25);display:block">
+    <div id="posterwrap" style="position:relative">
+      <img id="posterimg" alt="我的小蛋糕人格海报" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(217,108,133,.35);display:block">
+      <div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+    </div>
     <p class="tip" style="margin-top:12px">👆 长按图片就能保存 / 发给朋友</p>
-    <button class="btn" onclick="sharePoster()">一键分享给朋友</button>
+    <button class="btn" onclick="sharePoster()">✨ 分享此卡片给朋友 ✨</button>
     <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
     <div class="card" style="margin-top:18px">
       <div class="rname" id="rname" style="font-size:24px"></div>
@@ -142,7 +149,6 @@ function showResult(){
   const match=Math.max(86,Math.min(99,Math.round(99-Math.sqrt(bestDist)/4)));
   document.getElementById('quiz').classList.add('hidden');
   document.getElementById('result').classList.remove('hidden');
-  document.getElementById('remoji').textContent=best.emoji;
   document.getElementById('rname').textContent=best.name;
   finalMatch=match;
   document.getElementById('rquote').textContent=best.quote;
@@ -193,6 +199,18 @@ function drawPoster(){
   x.fillText('你是哪种小蛋糕？小红书搜「舒芙蕾」测同款',540,1345);
   document.getElementById('posterimg').src=c.toDataURL('image/png');
   c.toBlob(function(b){posterBlob=b;},'image/png');
+  const wrap=document.getElementById('posterwrap');
+  wrap.classList.remove('reveal');void wrap.offsetWidth;wrap.classList.add('reveal');
+  const sp=document.getElementById('sparkles');sp.innerHTML='';
+  const glyphs=['✦','✧','★','✨','💖','🌟'];
+  for(let i=0;i<26;i++){
+    const el=document.createElement('span');el.className='spark';
+    el.textContent=glyphs[i%glyphs.length];
+    el.style.left=(4+Math.random()*92)+'%';el.style.top=(2+Math.random()*92)+'%';
+    el.style.fontSize=(16+Math.random()*30)+'px';
+    el.style.animationDelay=(Math.random()*0.9)+'s';
+    sp.appendChild(el);
+  }
 }
 function shareText(){
   const r=finalResult;
