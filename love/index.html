@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测测你的恋爱脑指数</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff6ec,#ffe9f0 55%,#f3eaff);min-height:100vh;color:#4a3428}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .card{background:rgba(255,255,255,.88);border-radius:24px;padding:28px 22px;box-shadow:0 12px 36px rgba(190,120,90,.18)}
+  h1{font-size:30px;line-height:1.35;text-align:center}
+  .sub{text-align:center;color:#9a7a68;margin:14px 0 6px;line-height:1.7;font-size:15px}
+  .badge{display:block;width:max-content;margin:0 auto 16px;background:#ff8fab;color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;background:linear-gradient(90deg,#ff8fab,#ffb26b);color:#fff;cursor:pointer;margin-top:18px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:#d96c85;border:2px solid #ffc2d1}
+  input{width:100%;padding:15px;border:2px solid #ffd6c2;border-radius:14px;font-size:16px;text-align:center;outline:none;background:#fffdf9}
+  .tip{text-align:center;color:#b08d7a;font-size:13px;margin-top:14px;line-height:1.7}
+  .bar{height:10px;background:#ffe3d3;border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fab,#ffb26b);border-radius:999px;transition:width .3s}
+  .qno{color:#d96c85;font-weight:700;font-size:14px;margin-bottom:10px}
+  .q{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:20px}
+  .opt{display:block;width:100%;text-align:left;background:#fffdf9;border:2px solid #ffe0cc;border-radius:16px;padding:15px 16px;font-size:16px;line-height:1.5;margin-bottom:12px;cursor:pointer;color:#4a3428}
+  .opt:active{border-color:#ff8fab;background:#fff0f4}
+  .back{background:none;border:0;color:#b08d7a;font-size:14px;cursor:pointer;margin-top:4px}
+  .emoji{font-size:76px;text-align:center;line-height:1.2}
+  .rname{font-size:32px;font-weight:800;text-align:center;margin:6px 0}
+  .match{text-align:center;color:#d96c85;font-weight:700;font-size:17px}
+  .quote{text-align:center;font-size:17px;line-height:1.7;margin:16px 4px;color:#6b4a38}
+  .dim{margin:13px 0}
+  .dim label{display:flex;justify-content:space-between;font-size:14px;color:#8a6752;margin-bottom:5px}
+  .dim .track{height:9px;background:#ffe9dd;border-radius:999px;overflow:hidden}
+  .dim .fill{height:100%;background:linear-gradient(90deg,#ffb26b,#ff8fab);border-radius:999px}
+  .desc{line-height:1.85;font-size:15px;color:#6b4a38;margin-top:16px}
+  .hidden{display:none}
+  @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
+  .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
+  @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  @keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg)}}
+  @keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg) scale(1.08)}}
+  .bouncecake{display:inline-block;animation:bounceCake .7s ease-in-out infinite}
+  @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+  .shine{position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shineSweep 1.1s ease .55s both;pointer-events:none;border-radius:24px}
+  .spark{position:absolute;color:#ffb703;text-shadow:0 0 12px #ffd60a,0 0 26px #ff8fab;animation:twinkle 1.6s ease-out both;line-height:1}
+  footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="floatbg" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0"></div>
+<div class="wrap" style="position:relative;z-index:1">
+  <!-- 解锁页 -->
+  <section id="lock" class="card">
+    <span class="badge">16 道题 · 3 分钟 · 8 种结果</span>
+    <h1>测测你的<br>恋爱脑指数 💘</h1>
+    <p class="sub">是清醒大女主，还是恋爱脑本脑？<br>凭第一感觉选，揭晓你的专属恋爱脑卡 ✨</p>
+    <div id="lineup" style="display:flex;justify-content:space-between;margin:16px 0 4px"></div>
+    <p class="tip" style="margin-top:2px">清醒大女主 · 理智派 · 心动绝缘体 · 暧昧高手<br>纯爱战神 · 恋爱脑晚期 · 恋爱脑本脑 · 封心锁爱</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <div style="flex:1;background:#fff0f4;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#d96c85">🎴 专属揭晓卡</div>
+      <div style="flex:1;background:#fff6ec;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e08a3c">💎 稀有度评级</div>
+      <div style="flex:1;background:#f3eaff;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#8a6fd6">💞 绝配组合</div>
+    </div>
+    <button class="btn" onclick="unlock()">开始测试 💘</button>
+    <p class="tip" id="locktip">16 道题凭第一感觉选，约 3 分钟揭晓</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="card hidden">
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="qno" id="qno"></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backbtn" onclick="back()">← 上一题</button>
+  </section>
+
+  <!-- 揭晓等待：制造悬念 -->
+  <section id="baking" class="card hidden" style="text-align:center;padding:64px 22px">
+    <div style="font-size:84px" class="bouncecake">💘</div>
+    <p style="font-size:20px;font-weight:700;margin-top:18px">正在测算你的恋爱脑指数…</p>
+    <p class="tip">心跳监测中 · 脑补小剧场加载中 · 星星撒落中 ✨</p>
+  </section>
+  <!-- 结果页：第一屏就是可直接长按保存/转发的海报图 -->
+  <section id="result" class="hidden">
+    <div id="posterwrap" style="position:relative">
+      <img id="posterimg" alt="我的恋爱脑指数海报" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(217,108,133,.35);display:block">
+      <div class="shine"></div><div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+    </div>
+    <p class="tip" style="margin-top:12px" id="sharetip">👆 长按图片就能保存 / 发给朋友</p>
+    <button class="btn" onclick="sharePoster()">✨ 分享此卡片给朋友 ✨</button>
+    <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
+    <div class="card" style="margin-top:18px">
+      <div class="rname" id="rname" style="font-size:24px"></div>
+      <p class="quote" id="rquote"></p>
+      <div id="dims"></div>
+      <p class="desc" id="rdesc"></p>
+      <div id="collect" style="background:#fff6ec;border-radius:16px;padding:14px;margin-top:16px;text-align:center;line-height:1.9"></div>
+      <button class="btn ghost" onclick="restart()">再测一次</button>
+    </div>
+  </section>
+  <footer>本测试为趣味娱乐与自我探索，不构成心理测评或任何专业建议。<br>© 舒芙蕾的恋爱脑测试</footer>
+</div>
+<canvas id="poster" width="1080" height="1440" class="hidden"></canvas>
+<script>
+const MASCOTS = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><polygon points=\"66,44 78,18 94,38 106,12 118,38 132,18 136,46\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"78\" cy=\"16\" r=\"6\" fill=\"#ef476f\"/><circle cx=\"106\" cy=\"10\" r=\"6\" fill=\"#ef476f\"/><circle cx=\"132\" cy=\"16\" r=\"6\" fill=\"#ef476f\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#ff8fab\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#8ea7e9\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><circle cx=\"74\" cy=\"104\" r=\"21\" fill=\"none\" stroke=\"#3a3f66\" stroke-width=\"5\"/><circle cx=\"126\" cy=\"104\" r=\"21\" fill=\"none\" stroke=\"#3a3f66\" stroke-width=\"5\"/><path d=\"M95 100 Q100 94 105 100\" stroke=\"#3a3f66\" stroke-width=\"5\" fill=\"none\"/><path d=\"M53 98 L40 90 M147 98 L160 90\" stroke=\"#3a3f66\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M52 52 Q100 22 148 52 Q124 40 100 52 Q76 40 52 52Z\" fill=\"#eaf6fb\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#a8dadc\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><g stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M158 30 L158 54 M147 36 L169 48 M169 36 L147 48\"/></g><g stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M34 130 L34 150 M25 135 L43 145 M43 135 L25 145\"/></g></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M138 34 L112 20 Q106 36 112 50 Z\" fill=\"#ff5d8f\"/><path d=\"M138 34 L164 20 Q170 36 164 50 Z\" fill=\"#ff5d8f\"/><circle cx=\"138\" cy=\"35\" r=\"8\" fill=\"#e63946\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#c77dff\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M116 104 Q126 112 136 104\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M48 58 Q100 30 152 58 L148 74 Q100 48 52 74Z\" fill=\"#ffd60a\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#ef476f\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><polygon points=\"100,140 105,152 118,152 108,160 112,172 100,164 88,172 92,160 82,152 95,152\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 44 Q100 26 116 26 Q128 26 126 36 Q124 44 116 42\" stroke=\"#e63946\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M132 14 c-6-6-14 1-8 8 l8 7 8-7 c6-7-2-14-8-8z\" fill=\"#ef476f\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#ff5d8f\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><path d=\"M74 110 c-10-9-16-16-11-23 c4-6 11-4 11 2 c0-6 7-8 11-2 c5 7-1 14-11 23z\" fill=\"#e63946\"/><path d=\"M126 110 c-10-9-16-16-11-23 c4-6 11-4 11 2 c0-6 7-8 11-2 c5 7-1 14-11 23z\" fill=\"#e63946\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M62 46 Q56 26 76 24 Q84 12 100 18 Q116 12 124 24 Q144 26 138 46 Q122 36 100 42 Q78 36 62 46Z\" fill=\"#ff8fab\"/><path d=\"M78 30 Q88 24 94 32 M106 32 Q112 24 122 30\" stroke=\"#e63946\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 16 L100 4\" stroke=\"#e63946\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M100 -2 c-5-5-12 1-7 7 l7 6 7-6 c5-6-2-12-7-7z\" fill=\"#ef476f\" transform=\"translate(0 9)\"/><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#ffb3c6\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 172 C38 128 26 92 40 64 C52 40 88 38 100 64 C112 38 148 40 160 64 C174 92 162 128 100 172 Z\" fill=\"#b8a9c9\"/><ellipse cx=\"66\" cy=\"72\" rx=\"15\" ry=\"9\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 66 72)\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a2432\"/><path d=\"M89 118 Q100 130 111 118\" stroke=\"#4a2432\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><path d=\"M84 138 Q84 122 100 122 Q116 122 116 138\" fill=\"none\" stroke=\"#8a7a5c\" stroke-width=\"7\"/><rect x=\"78\" y=\"136\" width=\"44\" height=\"38\" rx=\"9\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"151\" r=\"6\" fill=\"#8a7a5c\"/><rect x=\"97\" y=\"151\" width=\"6\" height=\"11\" rx=\"3\" fill=\"#8a7a5c\"/></svg>"];
+const DIMS = ["心动速度", "黏人度", "清醒度", "浪漫度", "安全感需求", "反差感"];
+// 每题 4 个选项: [文本,[心动,黏人,清醒,浪漫,安全,反差],结果票] 8种结果各8票
+const QS = [["crush 回消息慢了大半天，你会？", [["继续忙自己的，爱回不回", [0, 0, 4, 0, 0, 1], 0], ["分析他是不是在欲擒故纵", [2, 1, 3, 2, 2, 2], 3], ["哦，没什么感觉", [0, 0, 3, 0, 0, 2], 2], ["盯着聊天框，脑补八百集小剧场", [4, 4, 0, 2, 4, 1], 6]]], ["第一次约会，你最想去哪？", [["我订好的高级餐厅，姐请客", [1, 0, 3, 2, 0, 2], 0], ["提前查好攻略，路线都规划完", [1, 1, 4, 1, 2, 0], 1], ["江边看日落，氛围感拉满", [3, 2, 0, 4, 1, 0], 4], ["随便吧，去哪都行", [0, 0, 2, 0, 0, 3], 7]]], ["他突然送你一束花，你的第一反应？", [["拍照发圈，文案都想好了", [4, 3, 0, 4, 2, 0], 5], ["谢谢，但下次别破费了", [1, 0, 4, 1, 0, 1], 1], ["表面淡定，回家抱着花转圈", [3, 2, 1, 3, 2, 4], 6], ["花会谢的，不如转账实在", [0, 0, 3, 0, 0, 3], 2]]], ["吵架了，他先低头道歉，你？", [["冷静沟通，把需求说清楚", [0, 1, 4, 1, 2, 0], 0], ["复盘一下到底谁对谁错", [0, 0, 4, 0, 2, 0], 1], ["立刻心软，抱抱和好", [3, 4, 0, 3, 3, 0], 4], ["嘴上原谅，心里记小本本", [1, 1, 2, 0, 3, 4], 3]]], ["暧昧期他叫你「宝贝」，你？", [["先问清：我们现在什么关系？", [1, 0, 4, 0, 2, 1], 0], ["心跳加速，表面装淡定", [4, 2, 1, 3, 2, 3], 3], ["叫回去，反手撩他一下", [3, 2, 1, 4, 0, 3], 3], ["叫谁宝贝呢，不吃这套", [0, 0, 3, 0, 1, 3], 7]]], ["他说「我养你啊」，你？", [["谢了，姐封心锁爱自己养自己", [0, 0, 4, 0, 0, 3], 7], ["感动到想立刻领证", [4, 4, 0, 4, 3, 0], 5], ["先看看他的存款和规划", [0, 0, 4, 0, 3, 1], 1], ["心动了，但嘴上说再考察考察", [3, 2, 2, 2, 2, 3], 3]]], ["异地恋一个月见一次，你的状态？", [["各忙各的，视频报备就行", [1, 1, 4, 1, 1, 0], 1], ["每天想他想到睡不着", [4, 4, 0, 3, 4, 0], 6], ["正好，我需要独处空间", [0, 0, 3, 0, 0, 2], 2], ["攒钱攒假，见面给他大惊喜", [3, 3, 1, 4, 2, 1], 4]]], ["他忘了你们的纪念日，你？", [["直接说我不开心，要抱抱补过", [3, 3, 1, 3, 3, 0], 4], ["哭了一晚上，他哄了三天", [3, 4, 0, 2, 4, 1], 5], ["纪念日？什么纪念日", [0, 0, 2, 0, 0, 3], 2], ["记下来，下次我也忘一次", [1, 1, 2, 0, 2, 4], 7]]], ["朋友说「他配不上你」，你？", [["我自己选的，我心里有数", [1, 1, 4, 1, 0, 1], 0], ["谁说他不好我跟谁急", [4, 4, 0, 3, 3, 1], 5], ["认真听，重新评估这段关系", [0, 0, 4, 0, 2, 0], 1], ["表面点头，心里更想护着他", [3, 3, 0, 3, 2, 3], 4]]], ["他手机响了，你会想看吗？", [["不看，信任是底线", [0, 0, 4, 1, 0, 1], 1], ["想看但忍住了，脑补一晚上", [3, 3, 0, 1, 4, 2], 6], ["看什么看，没兴趣", [0, 0, 3, 0, 0, 2], 2], ["撒娇让他主动给我看", [3, 3, 1, 3, 3, 2], 3]]], ["选一句最像你的恋爱宣言？", [["搞钱搞事业，男人靠边站", [0, 0, 4, 0, 0, 2], 0], ["爱就爱了，轰轰烈烈才不后悔", [4, 3, 0, 4, 2, 1], 4], ["智者不入爱河", [0, 0, 3, 0, 0, 3], 7], ["他一回消息，我嘴角就压不住", [4, 4, 0, 3, 3, 1], 6]]], ["他生病了，你会？", [["买药送粥，照顾到他好为止", [3, 3, 1, 3, 2, 0], 4], ["远程发个吃药提醒，就不管了", [0, 0, 3, 0, 0, 2], 2], ["心疼得不行，恨不得替他病", [4, 4, 0, 3, 3, 0], 5], ["多喝热水，我也帮不上忙", [0, 0, 2, 0, 0, 3], 2]]], ["暧昧对象三天没找你，你？", [["该干嘛干嘛，他会回来的", [1, 0, 3, 1, 1, 2], 3], ["发个朋友圈，仅他可见", [3, 3, 0, 3, 3, 3], 6], ["直接问他：你是不是不爱我了", [3, 4, 0, 2, 4, 1], 6], ["正好，暧昧到此为止", [0, 0, 3, 0, 0, 3], 7]]], ["你理想中的爱情是？", [["势均力敌，顶峰相见", [1, 1, 4, 2, 1, 1], 0], ["细水长流，陪他慢慢到老", [2, 3, 2, 4, 3, 0], 4], ["每天心跳加速，像偶像剧", [4, 3, 0, 4, 2, 1], 5], ["一个人也挺好，随缘吧", [0, 0, 3, 0, 0, 2], 7]]], ["他夸你今天真好看，你？", [["开心到想立刻发朋友圈炫耀", [4, 3, 0, 4, 2, 1], 5], ["脸红到耳朵，心跳漏一拍", [4, 3, 0, 3, 2, 2], 6], ["回夸他：你今天也不错", [3, 2, 1, 4, 1, 2], 3], ["哦，谢谢（内心毫无波澜）", [0, 0, 3, 0, 0, 3], 2]]], ["如果爱情和前途只能选一个，你？", [["前途，爱情会追上来的", [0, 0, 4, 0, 0, 1], 0], ["爱情，没了他前途没意义", [4, 4, 0, 4, 3, 0], 5], ["先算算哪个收益更大", [0, 0, 4, 0, 2, 1], 1], ["都不选，我封心锁爱搞钱去", [0, 0, 3, 0, 0, 3], 7]]]];
+const RESULTS = [{"name": "清醒大女主", "rarity": 12, "tags": ["搞钱第一", "人间清醒", "姐就是女王"], "slogan": "爱情是锦上添花，姐自己就是花。", "cp": "纯爱战神", "emoji": "👑", "quote": "“先爱自己，再爱别人，顺序不能乱。”", "profile": [35, 25, 98, 45, 30, 55], "desc": "你谈恋爱从不上头，搞钱搞事业才是主线，爱情只是锦上添花。你清楚自己要什么，不将就、不内耗，是朋友眼中的人间清醒。你的小课题是：偶尔也可以卸下铠甲，撒个娇不丢人。"}, {"name": "理智派", "rarity": 15, "tags": ["条理分明", "不慌不忙", "恋爱也要讲逻辑"], "slogan": "心动可以，但先过脑子这一关。", "cp": "暧昧高手", "emoji": "🤓", "quote": "“喜欢是真的，评估也是真的。”", "profile": [40, 35, 90, 50, 45, 35], "desc": "你喜欢一个人会先观察、先评估，确认靠谱了才慢慢投入。你不作不闹，沟通讲逻辑，是那种越相处越安心的类型。你的小课题是：爱情偶尔不讲道理，心动的时候别总按暂停键。"}, {"name": "心动绝缘体", "rarity": 7, "tags": ["免疫力拉满", "谁都撩不动", "自带结界"], "slogan": "不是没人追，是我自带结界。", "cp": "恋爱脑本脑", "emoji": "🧊", "quote": "“撩我？先过我的结界再说。”", "profile": [10, 15, 80, 25, 20, 70], "desc": "你对心动这件事免疫力拉满，谁撩都像打在棉花上。你享受一个人的自在，情绪稳定得像开了挂。你的小课题是：如果真遇到让你破防的人，别急着把结界焊死。"}, {"name": "暧昧高手", "rarity": 17, "tags": ["推拉大师", "氛围感拉满", "心跳玩家"], "slogan": "暧昧的尺度，我拿捏得死死的。", "cp": "理智派", "emoji": "😉", "quote": "“不主动不拒绝？不，我主动但有分寸。”", "profile": [75, 40, 70, 85, 35, 80], "desc": "你深谙暧昧的艺术，推拉有度、氛围感拉满，对方被你撩得心跳加速还心甘情愿。你享受心动的拉扯，但从不让自己陷进去。你的小课题是：遇到真心想定下来的人，记得把高手模式关掉。"}, {"name": "纯爱战神", "rarity": 18, "tags": ["爱就爱了", "真诚必杀技", "轰轰烈烈"], "slogan": "爱一个人，就要爱得明明白白。", "cp": "清醒大女主", "emoji": "⚔️", "quote": "“真诚是我的必杀技。”", "profile": [85, 70, 45, 95, 65, 40], "desc": "你爱一个人就全力以赴，真诚、热烈、不藏着掖着。你相信双向奔赴，也愿意为爱情冲锋陷阵。你的小课题是：冲锋之前先看看对方是不是也在朝你跑，别一个人跑完全程。"}, {"name": "恋爱脑晚期", "rarity": 10, "tags": ["上头第一名", "他一回消息我就笑", "为爱冲锋"], "slogan": "理智是什么？他回我消息了！", "cp": "心动绝缘体", "emoji": "💘", "quote": "“上头的时候，全世界都是粉色的。”", "profile": [98, 95, 15, 90, 90, 60], "desc": "你一谈恋爱就上头，他回个消息你能开心一整天，为爱冲锋从不回头。你的热烈是很多人羡慕的勇气，只是偶尔会忘了自己。你的小课题是：上头可以，但记得给自己留一条退路和一个朋友。"}, {"name": "恋爱脑本脑", "rarity": 13, "tags": ["脑补小剧场", "黏人精", "恋爱脑本脑"], "slogan": "他一个标点符号，我能解读出三层意思。", "cp": "心动绝缘体", "emoji": "🧠", "quote": "“我的脑子里，住着一整个恋爱剧场。”", "profile": [95, 90, 25, 85, 85, 75], "desc": "你的恋爱脑是出厂设置：他回消息慢一点你就脑补八百集，黏人、敏感、又可爱得要命。你对感情的投入度拉满，和你谈恋爱像被全世界宠着。你的小课题是：少脑补多直球，问出口比猜一晚舒服。"}, {"name": "封心锁爱", "rarity": 9, "tags": ["封心锁爱", "搞钱勿扰", "心门已焊死"], "slogan": "心门已焊死，搞钱勿扰。", "cp": "纯爱战神", "emoji": "🔒", "quote": "“不是不想爱，是先把自己爱明白。”", "profile": [20, 10, 85, 30, 55, 90], "desc": "你把心锁得严严实实，搞钱搞事业，爱情随缘。你不是冷漠，只是把感情的门槛设得很高，宁缺毋滥。你的小课题是：锁可以留，但钥匙别扔，遇到对的人记得开门。"}];
+let idx=0, answers=[];
+(function(){document.getElementById('lineup').innerHTML=MASCOTS.map(m=>'<span style="width:11.5%;display:inline-block">'+m+'</span>').join('');
+const bg=document.getElementById('floatbg'),ems=['💘','💖','✨','🌸','💕','🫧'];
+for(let i=0;i<14;i++){const e=document.createElement('span');e.textContent=ems[i%ems.length];
+e.style.cssText='position:absolute;opacity:.35;animation:floatUp '+(9+Math.random()*8)+'s linear infinite;animation-delay:-'+(Math.random()*10)+'s;left:'+(Math.random()*96)+'%;top:105%;font-size:'+(18+Math.random()*26)+'px';
+bg.appendChild(e);}})();
+function unlock(){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  document.getElementById('prog').style.width=(idx/QS.length*100)+"%";
+  document.getElementById('qno').textContent="第 "+(idx+1)+" / "+QS.length+" 题";
+  document.getElementById('qtext').textContent=QS[idx][0];
+  const box=document.getElementById('opts');box.innerHTML="";
+  QS[idx][1].forEach(function(o,i){
+    const b=document.createElement('button');b.className='opt';b.textContent="ABCD"[i]+"．"+o[0];
+    b.onclick=function(){if(b.dataset.done)return;b.dataset.done=1;b.style.borderColor='#ff8fab';b.style.background='#fff0f4';b.style.transform='scale(.98)';answers[idx]=i;setTimeout(function(){idx++;idx<QS.length?render():showResult();},190);};
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').style.visibility=idx===0?"hidden":"visible";
+}
+function back(){if(idx>0){idx--;render();}}
+let finalResult=null, finalDims=[], finalMatch=0, posterBlob=null;
+function showResult(){
+  const sum=[0,0,0,0,0,0],votes=[0,0,0,0,0,0,0,0];
+  answers.forEach(function(a,i){QS[i][1][a][1].forEach(function(v,d){sum[d]+=v;});votes[QS[i][1][a][2]]++;});
+  const mins=[0,0,0,0,0,0],maxs=[0,0,0,0,0,0];
+  QS.forEach(function(q){for(let d=0;d<6;d++){mins[d]+=Math.min.apply(null,q[1].map(o=>o[1][d]));maxs[d]+=Math.max.apply(null,q[1].map(o=>o[1][d]));}});
+  finalDims=sum.map(function(v,d){return Math.round(38+(v-mins[d])/(maxs[d]-mins[d])*60);});
+  let best=RESULTS[0],bestVotes=-1,bestDist=1e9;
+  RESULTS.forEach(function(r,ci){
+    let dist=0;r.profile.forEach(function(p,d){dist+=Math.pow(p-finalDims[d],2);});
+    if(votes[ci]>bestVotes||(votes[ci]===bestVotes&&dist<bestDist)){bestVotes=votes[ci];bestDist=dist;best=r;}
+  });
+  finalResult=best;
+  const match=Math.min(99,88+bestVotes);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('baking').classList.remove('hidden');window.scrollTo(0,0);
+  document.getElementById('rname').textContent=best.name;
+  finalMatch=match;
+  document.getElementById('rquote').textContent=best.quote;
+  document.getElementById('rdesc').textContent=best.desc;
+  try{
+    const key='love-collection';let got=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!got.includes(best.name))got.push(best.name);
+    localStorage.setItem(key,JSON.stringify(got));
+    const lucky=['一杯草莓牛乳','一束小雏菊','一首情歌单曲循环','一块草莓蛋糕','一封手写信','一次江边散步','一杯热可可','一个大大的拥抱'][new Date().getDate()%8];
+    document.getElementById('collect').innerHTML='<b>🎴 恋爱脑图鉴已解锁 '+got.length+' / 8</b><br><span style="font-size:26px;letter-spacing:6px">'+RESULTS.map(r=>got.includes(r.name)?r.emoji:'❔').join('')+'</span><br><span style="color:#9a7a68;font-size:14px">今日幸运小事：'+lucky+' · 集齐8种召唤神龙（并没有）</span>';
+  }catch(e){}
+  document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
+    return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
+  }).join("");
+  setTimeout(function(){document.getElementById('baking').classList.add('hidden');document.getElementById('result').classList.remove('hidden');drawPoster();confettiBurst();window.scrollTo(0,0);},1400);
+}
+function restart(){idx=0;answers=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function drawPoster(){
+  const c=document.getElementById('poster'),x=c.getContext('2d'),r=finalResult;
+  const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#fff6ec');g.addColorStop(.55,'#ffe9f0');g.addColorStop(1,'#f3eaff');
+  x.fillStyle=g;x.fillRect(0,0,1080,1440);
+  // 装饰小圆点
+  const dots=['#ffc2d1','#ffd6a5','#d8bbff','#b9fbc0'];
+  for(let i=0;i<46;i++){x.fillStyle=dots[i%4];x.globalAlpha=.5;x.beginPath();x.arc((i*197)%1080,(i*311)%1440,7+(i%3)*5,0,7);x.fill();}
+  x.globalAlpha=1;
+  x.fillStyle='rgba(255,255,255,.92)';roundRect(x,64,70,952,1170,52);x.fill();
+  x.textAlign='center';
+  x.fillStyle='#d96c85';x.font='700 42px sans-serif';
+  x.fillText('✨ 我的恋爱脑指数是 ✨',540,185);
+  const mascotImg=new Image();
+  mascotImg.onload=function(){x.drawImage(mascotImg,320,215,440,440);finishPoster();};
+  mascotImg.onerror=function(){x.font='300px sans-serif';x.fillText(r.emoji,540,510);finishPoster();};
+  mascotImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MASCOTS[RESULTS.indexOf(r)]);
+  x.fillStyle='#4a3428';x.font='800 104px sans-serif';x.fillText(r.name,540,655);
+  function finishPoster(){
+  // 稀有度徽章
+  x.fillStyle='#ff8fab';roundRect(x,290,695,500,74,37);x.fill();
+  x.fillStyle='#fff';x.font='700 40px sans-serif';
+  x.fillText('只有 '+r.rarity+'% 的人测出同款',540,745);
+  x.fillStyle='#6b4a38';x.font='700 50px sans-serif';
+  wrapText(x,r.slogan,540,865,850,68);
+  // 标签
+  x.font='600 38px sans-serif';
+  const tw=r.tags.map(t=>x.measureText('# '+t).width+56);
+  let tx=540-tw.reduce((a,b)=>a+b,0)/2-16;
+  r.tags.forEach(function(t,i){
+    x.fillStyle='#fff0f4';roundRect(x,tx,960,tw[i],68,34);x.fill();
+    x.strokeStyle='#ffc2d1';x.lineWidth=3;roundRect(x,tx,960,tw[i],68,34);x.stroke();
+    x.fillStyle='#d96c85';x.fillText('# '+t,tx+tw[i]/2,1006);tx+=tw[i]+16;
+  });
+  // 最高两维大数字
+  const top=DIMS.map((d,i)=>[d,finalDims[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+  x.fillStyle='#4a3428';x.font='800 64px sans-serif';
+  x.fillText(top[0][0]+' '+top[0][1]+'  ·  '+top[1][0]+' '+top[1][1],540,1145);
+  x.fillStyle='#9a7a68';x.font='40px sans-serif';
+  x.fillText('我的绝配是「'+r.cp+'」，快@她来测',540,1215);
+  x.fillStyle='#c4a48f';x.font='36px sans-serif';
+  x.fillText('你的恋爱脑几级？小红书搜「舒芙蕾」测同款',540,1345);
+  document.getElementById('posterimg').src=c.toDataURL('image/png');
+  c.toBlob(function(b){posterBlob=b;},'image/png');
+  if(/MicroMessenger|xiaohongshu/i.test(navigator.userAgent)){
+    document.getElementById('sharetip').textContent='👆 在微信/小红书里，长按卡片转发最快';
+  }
+  const wrap=document.getElementById('posterwrap');
+  wrap.classList.remove('reveal');void wrap.offsetWidth;wrap.classList.add('reveal');
+  const sp=document.getElementById('sparkles');sp.innerHTML='';
+  const glyphs=['✦','✧','★','✨','💖','🌟'];
+  for(let i=0;i<26;i++){
+    const el=document.createElement('span');el.className='spark';
+    el.textContent=glyphs[i%glyphs.length];
+    el.style.left=(4+Math.random()*92)+'%';el.style.top=(2+Math.random()*92)+'%';
+    el.style.fontSize=(16+Math.random()*30)+'px';
+    el.style.animationDelay=(Math.random()*0.9)+'s';
+    sp.appendChild(el);
+  }
+  }
+}
+function shareText(){
+  const r=finalResult;
+  return '我测出来是「'+r.name+'」'+r.emoji+' 只有'+r.rarity+'%的人是同款！'+r.slogan+' 我的绝配是'+r.cp+'，快来测测你的恋爱脑指数💘 #恋爱脑指数测试';
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);background:rgba(74,52,40,.92);color:#fff;padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;z-index:100;opacity:0;transition:all .35s;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(t);}
+  t.textContent=msg;requestAnimationFrame(()=>{t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';});
+  clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)';},2600);
+}
+async function sharePoster(){
+  const text=shareText();
+  // 确保图片文件就绪
+  if(!posterBlob){
+    try{const res=await fetch(document.getElementById('posterimg').src);posterBlob=await res.blob();}catch(e){}
+  }
+  const file=posterBlob?new File([posterBlob],'恋爱脑指数-'+finalResult.name+'.png',{type:'image/png'}):null;
+  // 依次尝试：图片+文案 → 只图片 → 文案+链接，任一成功直接弹系统分享面板
+  const tries=[];
+  if(file)tries.push({files:[file],text:text});
+  if(file)tries.push({files:[file]});
+  tries.push({text:text,url:location.href});
+  tries.push({text:text});
+  if(navigator.share){
+    for(const data of tries){
+      try{
+        if(data.files && navigator.canShare && !navigator.canShare(data))continue;
+        await navigator.share(data);return;
+      }catch(e){if(e&&e.name==='AbortError')return;}
+    }
+  }
+  // 系统分享不可用（多为微信/小红书内置浏览器拦截）：复制文案+轻提示，不再弹提示框
+  copyShareText(true);
+  toast('文案已复制 ✓ 长按卡片保存，配文案发出去');
+}
+function copyShareText(silent){
+  const t=shareText();
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  if(!silent)toast('文案已复制 ✓ 去发圈吧');
+  const b=document.getElementById('copybtn');b.textContent='已复制 ✓ 去发圈吧';
+  setTimeout(()=>b.textContent='复制发圈文案',2000);
+}
+function confettiBurst(){
+  const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  cv.width=innerWidth*2;cv.height=innerHeight*2;document.body.appendChild(cv);
+  const x=cv.getContext('2d'),cols=['#ff8fab','#ffb26b','#ffd60a','#b9fbc0','#d8bbff','#ff5d8f'],glyphs=['✦','★','💖','✨'];
+  const ps=[];for(let i=0;i<130;i++){const side=i%2?0:cv.width;ps.push({x:side,y:cv.height*0.75,vx:(side?-1:1)*(4+Math.random()*11),vy:-(13+Math.random()*15),s:12+Math.random()*22,c:cols[i%cols.length],g:Math.random()<0.35?glyphs[i%glyphs.length]:null,r:Math.random()*6.3,vr:(Math.random()-0.5)*0.35});}
+  let t=0;(function tick(){x.clearRect(0,0,cv.width,cv.height);t++;
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.42;p.vx*=0.99;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-t/105);
+      if(p.g){x.font=p.s*1.7+'px sans-serif';x.textAlign='center';x.fillText(p.g,0,0);}
+      else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}x.restore();});
+    if(t<110)requestAnimationFrame(tick);else cv.remove();})();
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapText(x,text,cx,y,maxW,lh){
+  let line='',lines=[];
+  for(const ch of text){if(x.measureText(line+ch).width>maxW){lines.push(line);line=ch;}else line+=ch;}
+  lines.push(line);lines.forEach(function(l,i){x.fillText(l,cx,y+i*lh);});
+}
+</script>
+</body>
+</html>
