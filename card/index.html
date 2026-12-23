@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>电子圣诞贺卡 · 我的圣诞卡册</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#eaf4ff,#ffe9f0 55%,#e8f8f0);min-height:100vh;color:#4a3428}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .card{background:rgba(255,255,255,.9);border-radius:24px;padding:28px 22px;box-shadow:0 12px 36px rgba(120,140,190,.2)}
+  h1{font-size:30px;line-height:1.35;text-align:center}
+  .sub{text-align:center;color:#9a7a68;margin:14px 0 6px;line-height:1.7;font-size:15px}
+  .badge{display:block;width:max-content;margin:0 auto 16px;background:#e63946;color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;background:linear-gradient(90deg,#e63946,#ff8fab);color:#fff;cursor:pointer;margin-top:18px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:#d96c85;border:2px solid #ffc2d1}
+  .btn.green{background:linear-gradient(90deg,#2d9d6e,#35b57f)}
+  input,textarea{width:100%;padding:14px;border:2px solid #ffd6c2;border-radius:14px;font-size:16px;outline:none;background:#fffdf9;font-family:inherit}
+  .tip{text-align:center;color:#b08d7a;font-size:13px;margin-top:14px;line-height:1.7}
+  .hidden{display:none}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+  .tpl{background:#fffdf9;border:2px solid #ffe0cc;border-radius:16px;padding:8px 2px 6px;text-align:center;cursor:pointer}
+  .tpl svg{width:100%;height:auto;display:block}
+  .tpl span{font-size:12px;font-weight:700;color:#8a6752}
+  .tpl.sel{border-color:#e63946;background:#fff0f4;transform:scale(1.04)}
+  .bless{display:block;width:100%;text-align:left;background:#fffdf9;border:2px solid #ffe0cc;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin-bottom:10px;cursor:pointer;color:#4a3428}
+  .bless.sel{border-color:#2d9d6e;background:#eefaf3}
+  label.f{display:block;font-size:14px;font-weight:700;color:#8a6752;margin:16px 0 8px}
+  .back{background:none;border:0;color:#b08d7a;font-size:14px;cursor:pointer;margin-top:4px}
+  @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
+  .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
+  @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  @keyframes fall{to{transform:translateY(115vh) rotate(300deg)}}
+  @keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg) scale(1.08)}}
+  .bouncecake{display:inline-block;animation:bounceCake .7s ease-in-out infinite}
+  @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+  .shine{position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shineSweep 1.1s ease .55s both;pointer-events:none;border-radius:24px}
+  .spark{position:absolute;color:#ffb703;text-shadow:0 0 12px #ffd60a,0 0 26px #ff8fab;animation:twinkle 1.6s ease-out both;line-height:1}
+  .album{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .album .mini{border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(120,90,60,.18);cursor:pointer;background:#fff}
+  .album .mini img{width:100%;display:block}
+  .album .mini p{font-size:11px;text-align:center;padding:5px 2px;color:#8a6752;font-weight:700}
+  .prog{height:10px;background:#ffe3d3;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,#2d9d6e,#ffd60a,#e63946);border-radius:999px;transition:width .4s}
+  #viewer{position:fixed;inset:0;background:rgba(40,20,30,.82);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+  #viewer img{max-width:min(92vw,420px);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .vbtns{display:flex;gap:12px;margin-top:18px}
+  .vbtns button{border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;background:#fff;color:#d96c85}
+  footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(80px);background:rgba(74,52,40,.92);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;transition:transform .35s;z-index:80;max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="snowbg" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0"></div>
+<div class="wrap" style="position:relative;z-index:1">
+  <!-- 首页 -->
+  <section id="home" class="card">
+    <span class="badge">8 款模板 · 集齐解锁隐藏款</span>
+    <h1>电子圣诞贺卡 🎄<br>我的圣诞卡册</h1>
+    <p class="sub">选一款可爱模板，写上祝福<br>一键生成贺卡图，送给想送的人 ✨</p>
+    <div class="grid" id="tplgrid"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <div style="flex:1;background:#ffeef0;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e63946">🎁 做卡送人</div>
+      <div style="flex:1;background:#eefaf3;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#2d9d6e">📖 集卡晒册</div>
+      <div style="flex:1;background:#fff8e0;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e09a00">🎅 集齐解锁</div>
+    </div>
+    <button class="btn" onclick="goMake()">开始做贺卡 🎄</button>
+    <button class="btn ghost" onclick="goAlbum()">我的圣诞卡册 <span id="albumcount"></span></button>
+    <p class="tip">集齐 8 款模板，解锁隐藏款「圣诞老人亲签卡」</p>
+  </section>
+
+  <!-- 做卡页 -->
+  <section id="make" class="card hidden">
+    <h1 style="font-size:24px">做一张圣诞贺卡 🎁</h1>
+    <label class="f">1️⃣ 选模板</label>
+    <div class="grid" id="tplgrid2" style="margin-top:0"></div>
+    <label class="f">2️⃣ 送给谁</label>
+    <input id="toName" maxlength="10" placeholder="收件人昵称，如：小莓">
+    <label class="f">3️⃣ 选一句祝福（或自己写）</label>
+    <div id="blesslist"></div>
+    <textarea id="customBless" maxlength="60" rows="2" placeholder="自己写祝福，最多 60 字（填了就用这句）"></textarea>
+    <label class="f">4️⃣ 你的署名</label>
+    <input id="fromName" maxlength="10" placeholder="署名，如：舒芙蕾">
+    <button class="btn" onclick="generate()">生成贺卡 ✨</button>
+    <button class="back" onclick="show('home')">← 返回首页</button>
+  </section>
+
+  <!-- 生成等待 -->
+  <section id="baking" class="card hidden" style="text-align:center;padding:64px 22px">
+    <div style="font-size:84px" class="bouncecake">🎄</div>
+    <p style="font-size:20px;font-weight:700;margin-top:18px">正在把祝福装进贺卡…</p>
+    <p class="tip">雪花飘落中 · 星星撒落中 · 丝带打结中 ✨</p>
+  </section>
+
+  <!-- 贺卡结果页 -->
+  <section id="result" class="hidden">
+    <div id="posterwrap" style="position:relative">
+      <img id="posterimg" alt="我的圣诞贺卡" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(230,57,70,.3);display:block">
+      <div class="shine"></div><div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+    </div>
+    <p class="tip" style="margin-top:12px">👆 长按图片就能保存 / 发给朋友</p>
+    <button class="btn" onclick="sharePoster()">✨ 分享贺卡图片给朋友 ✨</button>
+    <button class="btn green" onclick="shareLink()">🔗 分享专属链接，朋友打开就能收卡</button>
+    <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
+    <div class="card" style="margin-top:18px;text-align:center">
+      <p id="collectmsg" style="line-height:1.9;font-size:15px"></p>
+      <button class="btn green" onclick="goAlbum()">看我的圣诞卡册 📖</button>
+      <button class="btn ghost" onclick="goMake()">再做一张</button>
+    </div>
+  </section>
+
+  <!-- 收卡页：朋友打开专属链接看到 -->
+  <section id="receive" class="hidden">
+    <p style="text-align:center;font-size:19px;font-weight:800;margin-bottom:14px" id="recvtitle">🎁 有人给你做了一张圣诞贺卡</p>
+    <div id="recvwrap" style="position:relative">
+      <img id="recvimg" alt="收到的圣诞贺卡" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(230,57,70,.3);display:block">
+      <div class="shine"></div><div id="recvsparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+    </div>
+    <p class="tip" style="margin-top:12px">👆 长按图片就能保存</p>
+    <button class="btn" onclick="collectReceived()">📖 收进我的圣诞卡册</button>
+    <button class="btn ghost" onclick="goMake()">我也要做一张送人 🎄</button>
+  </section>
+
+  <!-- 卡册页 -->
+  <section id="album" class="card hidden">
+    <h1 style="font-size:24px">我的圣诞卡册 📖</h1>
+    <p class="sub" id="albumsub"></p>
+    <div class="prog"><i id="albumprog" style="width:0%"></i></div>
+    <p class="tip" id="albumtip" style="margin-top:6px"></p>
+    <div class="album" id="albumgrid"></div>
+    <div id="albumempty" class="hidden" style="text-align:center;padding:28px 0 8px">
+      <div style="font-size:64px">🎄</div>
+      <p class="sub">卡册还是空的<br>做第一张贺卡，它就会住进这里</p>
+    </div>
+    <button class="btn" onclick="goMake()">做一张新贺卡 🎁</button>
+    <button class="back" onclick="show('home')">← 返回首页</button>
+  </section>
+  <footer>贺卡保存在本机浏览器里，换设备不会同步哦。<br>© 舒芙蕾的圣诞贺卡</footer>
+</div>
+<div id="viewer" class="hidden">
+  <img id="viewerimg" alt="贺卡大图">
+  <div class="vbtns">
+    <button onclick="viewNav(-1)">← 上一张</button>
+    <button onclick="closeViewer()">关闭</button>
+    <button onclick="viewNav(1)">下一张 →</button>
+  </div>
+  <p style="color:#ffd6e0;font-size:13px;margin-top:14px">长按图片可保存 / 转发</p>
+</div>
+<div id="toast"></div>
+<canvas id="poster" width="1080" height="1440" class="hidden"></canvas>
+<script>
+const TEMPLATES = [{"id": "tree", "name": "圣诞树", "color": "#2d9d6e", "bg": ["#e8f8f0", "#fff6ec"], "tag": "愿望都会实现"}, {"id": "snow", "name": "雪人", "color": "#5b8dd9", "bg": ["#eaf4ff", "#fff0f4"], "tag": "陪你过冬天"}, {"id": "cake", "name": "小蛋糕", "color": "#e08a3c", "bg": ["#fff6ec", "#ffe9f0"], "tag": "甜甜的祝福"}, {"id": "love", "name": "告白款", "color": "#e6396e", "bg": ["#ffe9f0", "#f3eaff"], "tag": "偷偷喜欢你"}, {"id": "deer", "name": "麋鹿", "color": "#b5713d", "bg": ["#fdf1e3", "#e8f8f0"], "tag": "送福小使者"}, {"id": "sock", "name": "圣诞袜", "color": "#e63946", "bg": ["#ffeef0", "#fff6ec"], "tag": "礼物装满满"}, {"id": "bell", "name": "铃铛", "color": "#e09a00", "bg": ["#fff8e0", "#ffe9f0"], "tag": "叮当好运来"}, {"id": "ginger", "name": "姜饼人", "color": "#a9713a", "bg": ["#fdf1e3", "#ffeef0"], "tag": "暖呼呼的你"}];
+const MASCOTS = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><polygon points=\"100,14 138,72 62,72\" fill=\"#2d9d6e\"/><polygon points=\"100,48 150,118 50,118\" fill=\"#35b57f\"/><polygon points=\"100,86 162,164 38,164\" fill=\"#2d9d6e\"/><rect x=\"90\" y=\"162\" width=\"20\" height=\"24\" rx=\"4\" fill=\"#8a5a33\"/><polygon points=\"100,2 104,13 116,13 106,20 110,32 100,24 90,32 94,20 84,13 96,13\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"76\" cy=\"96\" r=\"7\" fill=\"#ef476f\"/><circle cx=\"126\" cy=\"88\" r=\"7\" fill=\"#ffd60a\"/><circle cx=\"64\" cy=\"140\" r=\"7\" fill=\"#8ea7e9\"/><circle cx=\"140\" cy=\"142\" r=\"7\" fill=\"#ff8fab\"/><circle cx=\"100\" cy=\"66\" r=\"6\" fill=\"#ff8fab\"/><circle cx=\"76.6\" cy=\"122\" r=\"5.4\" fill=\"#ffffff\"/><circle cx=\"123.4\" cy=\"122\" r=\"5.4\" fill=\"#ffffff\"/><path d=\"M 90.1 134.6 Q 100 145.4 109.9 134.6\" stroke=\"#ffffff\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"56.8\" cy=\"134.6\" rx=\"11.700000000000001\" ry=\"7.2\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"143.2\" cy=\"134.6\" rx=\"11.700000000000001\" ry=\"7.2\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><circle cx=\"100\" cy=\"132\" r=\"52\" fill=\"#ffffff\" stroke=\"#dbeafe\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"66\" r=\"38\" fill=\"#ffffff\" stroke=\"#dbeafe\" stroke-width=\"4\"/><rect x=\"72\" y=\"14\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#3a3f66\"/><rect x=\"60\" y=\"44\" width=\"80\" height=\"10\" rx=\"5\" fill=\"#3a3f66\"/><rect x=\"72\" y=\"38\" width=\"56\" height=\"9\" fill=\"#ef476f\"/><polygon points=\"100,72 128,79 100,86\" fill=\"#f4842c\"/><rect x=\"66\" y=\"98\" width=\"68\" height=\"15\" rx=\"7\" fill=\"#ef476f\"/><rect x=\"118\" y=\"108\" width=\"16\" height=\"36\" rx=\"7\" fill=\"#ff5d8f\"/><circle cx=\"100\" cy=\"132\" r=\"5\" fill=\"#3a3f66\"/><circle cx=\"100\" cy=\"152\" r=\"5\" fill=\"#3a3f66\"/><path d=\"M52 122 L22 100 M34 110 L26 92\" stroke=\"#8a5a33\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M148 122 L178 100 M166 110 L174 92\" stroke=\"#8a5a33\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"79.2\" cy=\"62\" r=\"4.800000000000001\" fill=\"#3a3f66\"/><circle cx=\"120.8\" cy=\"62\" r=\"4.800000000000001\" fill=\"#3a3f66\"/><path d=\"M 91.2 73.2 Q 100 82.8 108.8 73.2\" stroke=\"#3a3f66\" stroke-width=\"4.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"61.599999999999994\" cy=\"73.2\" rx=\"10.4\" ry=\"6.4\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"138.4\" cy=\"73.2\" rx=\"10.4\" ry=\"6.4\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><ellipse cx=\"100\" cy=\"158\" rx=\"72\" ry=\"26\" fill=\"#f4a259\"/><ellipse cx=\"100\" cy=\"128\" rx=\"76\" ry=\"30\" fill=\"#f7b267\"/><ellipse cx=\"100\" cy=\"96\" rx=\"70\" ry=\"34\" fill=\"#fbc687\"/><ellipse cx=\"100\" cy=\"66\" rx=\"46\" ry=\"24\" fill=\"#fff7ea\"/><circle cx=\"100\" cy=\"40\" r=\"13\" fill=\"#e63946\"/><path d=\"M100 30 Q112 16 124 18\" stroke=\"#588157\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40 84 Q70 66 100 82 Q130 66 160 84\" stroke=\"#ffffff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/><circle cx=\"74.0\" cy=\"118\" r=\"6.0\" fill=\"#4a3428\"/><circle cx=\"126.0\" cy=\"118\" r=\"6.0\" fill=\"#4a3428\"/><path d=\"M 89.0 132.0 Q 100 144.0 111.0 132.0\" stroke=\"#4a3428\" stroke-width=\"5.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52.0\" cy=\"132.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148.0\" cy=\"132.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 178 C30 130 18 88 36 58 C52 32 90 34 100 62 C110 34 148 32 164 58 C182 88 170 130 100 178 Z\" fill=\"#ff5d8f\"/><ellipse cx=\"64\" cy=\"70\" rx=\"16\" ry=\"10\" fill=\"#ffffff\" opacity=\".45\" transform=\"rotate(-24 64 70)\"/><path d=\"M138 30 L114 16 Q108 32 114 46 Z\" fill=\"#ef476f\"/><path d=\"M138 30 L162 16 Q168 32 162 46 Z\" fill=\"#ef476f\"/><circle cx=\"138\" cy=\"31\" r=\"8\" fill=\"#e63946\"/><path d=\"M158 150 c-7-7-16 1-9 9 l9 8 9-8 c7-8-2-16-9-9z\" fill=\"#ffd6e0\"/><circle cx=\"74.0\" cy=\"104\" r=\"6.0\" fill=\"#4a2432\"/><circle cx=\"126.0\" cy=\"104\" r=\"6.0\" fill=\"#4a2432\"/><path d=\"M 89.0 118.0 Q 100 130.0 111.0 118.0\" stroke=\"#4a2432\" stroke-width=\"5.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52.0\" cy=\"118.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148.0\" cy=\"118.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M62 52 Q40 40 34 14 M46 34 L28 30 M52 44 L38 56\" stroke=\"#a9713a\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M138 52 Q160 40 166 14 M154 34 L172 30 M148 44 L162 56\" stroke=\"#a9713a\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"78\" rx=\"20\" ry=\"13\" fill=\"#c98a4b\" transform=\"rotate(-28 52 78)\"/><ellipse cx=\"148\" cy=\"78\" rx=\"20\" ry=\"13\" fill=\"#c98a4b\" transform=\"rotate(28 148 78)\"/><ellipse cx=\"100\" cy=\"118\" rx=\"58\" ry=\"62\" fill=\"#d99a55\"/><ellipse cx=\"100\" cy=\"146\" rx=\"36\" ry=\"30\" fill=\"#f3d9b8\"/><circle cx=\"100\" cy=\"130\" r=\"13\" fill=\"#e63946\"/><ellipse cx=\"95\" cy=\"125\" rx=\"5\" ry=\"3.5\" fill=\"#ffffff\" opacity=\".7\"/><circle cx=\"66\" cy=\"34\" r=\"6\" fill=\"#ffd60a\"/><circle cx=\"134\" cy=\"34\" r=\"6\" fill=\"#ef476f\"/><circle cx=\"74.0\" cy=\"102\" r=\"6.0\" fill=\"#4a3428\"/><circle cx=\"126.0\" cy=\"102\" r=\"6.0\" fill=\"#4a3428\"/><path d=\"M 89.0 116.0 Q 100 128.0 111.0 116.0\" stroke=\"#4a3428\" stroke-width=\"5.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52.0\" cy=\"116.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148.0\" cy=\"116.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M66 34 L126 34 L126 104 Q126 124 144 134 Q168 148 160 170 Q153 188 128 186 L84 182 Q62 180 62 156 L62 60 Q62 34 66 34Z\" fill=\"#ef476f\"/><rect x=\"56\" y=\"24\" width=\"80\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#ffd6e0\" stroke-width=\"3\"/><path d=\"M62 96 Q96 112 128 98 L128 122 Q94 136 62 120Z\" fill=\"#ffffff\" opacity=\".9\"/><path d=\"M96 44 c-6-6-14 1-8 8 l8 7 8-7 c6-7-2-14-8-8z\" fill=\"#ffd60a\"/><circle cx=\"146\" cy=\"160\" r=\"7\" fill=\"#ffd60a\"/><circle cx=\"71.9\" cy=\"78\" r=\"5.1\" fill=\"#ffffff\"/><circle cx=\"116.1\" cy=\"78\" r=\"5.1\" fill=\"#ffffff\"/><path d=\"M 84.65 89.9 Q 94 100.1 103.35 89.9\" stroke=\"#ffffff\" stroke-width=\"4.25\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"53.2\" cy=\"89.9\" rx=\"11.049999999999999\" ry=\"6.8\" fill=\"#ffd6e0\" opacity=\".9\"/><ellipse cx=\"134.8\" cy=\"89.9\" rx=\"11.049999999999999\" ry=\"6.8\" fill=\"#ffd6e0\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 22 Q100 10 114 12\" stroke=\"#588157\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M78 26 Q100 12 122 26 Q106 36 100 30 Q94 36 78 26Z\" fill=\"#2d9d6e\"/><circle cx=\"82\" cy=\"22\" r=\"7\" fill=\"#e63946\"/><circle cx=\"118\" cy=\"22\" r=\"7\" fill=\"#e63946\"/><path d=\"M100 36 C64 36 52 72 52 108 Q52 136 40 150 L160 150 Q148 136 148 108 C148 72 136 36 100 36Z\" fill=\"#ffd60a\"/><ellipse cx=\"76\" cy=\"74\" rx=\"13\" ry=\"22\" fill=\"#ffffff\" opacity=\".5\" transform=\"rotate(-16 76 74)\"/><rect x=\"40\" y=\"146\" width=\"120\" height=\"14\" rx=\"7\" fill=\"#f4b400\"/><circle cx=\"100\" cy=\"176\" r=\"14\" fill=\"#f4842c\"/><circle cx=\"74.0\" cy=\"106\" r=\"6.0\" fill=\"#4a3428\"/><circle cx=\"126.0\" cy=\"106\" r=\"6.0\" fill=\"#4a3428\"/><path d=\"M 89.0 120.0 Q 100 132.0 111.0 120.0\" stroke=\"#4a3428\" stroke-width=\"5.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52.0\" cy=\"120.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148.0\" cy=\"120.0\" rx=\"13.0\" ry=\"8.0\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><circle cx=\"100\" cy=\"52\" r=\"34\" fill=\"#b5713d\"/><path d=\"M100 82 Q100 78 108 82 L152 108 Q164 116 156 128 Q149 138 136 131 L118 120 L118 168 Q118 184 103 184 Q90 184 90 168 L90 146 Q90 140 84 146 L84 168 Q84 184 70 183 Q56 182 57 166 L60 118 L44 128 Q32 135 25 124 Q19 113 32 105 L74 80 Q82 76 84 84Z\" fill=\"#c07f47\" transform=\"translate(12 2)\"/><path d=\"M70 34 Q84 22 100 30 Q116 22 130 34\" stroke=\"#ffffff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"104\" r=\"6\" fill=\"#ef476f\"/><circle cx=\"100\" cy=\"126\" r=\"6\" fill=\"#2d9d6e\"/><circle cx=\"100\" cy=\"148\" r=\"6\" fill=\"#ffd60a\"/><path d=\"M132 24 L152 14 Q156 28 150 40Z\" fill=\"#ef476f\"/><path d=\"M132 24 L150 38 Q138 46 128 38Z\" fill=\"#ff5d8f\"/><circle cx=\"77.9\" cy=\"52\" r=\"5.1\" fill=\"#4a2c14\"/><circle cx=\"122.1\" cy=\"52\" r=\"5.1\" fill=\"#4a2c14\"/><path d=\"M 90.65 63.9 Q 100 74.1 109.35 63.9\" stroke=\"#4a2c14\" stroke-width=\"4.25\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"59.2\" cy=\"63.9\" rx=\"11.049999999999999\" ry=\"6.8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"140.8\" cy=\"63.9\" rx=\"11.049999999999999\" ry=\"6.8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>"];
+const SANTA = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M48 84 Q44 34 100 26 Q150 20 156 60 Q158 78 146 84Z\" fill=\"#e63946\"/><path d=\"M146 60 Q176 66 170 92\" stroke=\"#e63946\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"170\" cy=\"98\" r=\"15\" fill=\"#ffffff\"/><rect x=\"42\" y=\"78\" width=\"118\" height=\"26\" rx=\"13\" fill=\"#ffffff\" stroke=\"#e8d5c4\" stroke-width=\"3\"/><ellipse cx=\"100\" cy=\"138\" rx=\"54\" ry=\"48\" fill=\"#ffffff\" stroke=\"#e8d5c4\" stroke-width=\"4\"/><ellipse cx=\"100\" cy=\"122\" rx=\"34\" ry=\"28\" fill=\"#ffd9c2\"/><ellipse cx=\"100\" cy=\"140\" rx=\"20\" ry=\"10\" fill=\"#ffffff\" stroke=\"#e8d5c4\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"128\" r=\"8\" fill=\"#f4a08a\"/><circle cx=\"79.2\" cy=\"114\" r=\"4.800000000000001\" fill=\"#4a3428\"/><circle cx=\"120.8\" cy=\"114\" r=\"4.800000000000001\" fill=\"#4a3428\"/><path d=\"M 91.2 125.2 Q 100 134.8 108.8 125.2\" stroke=\"#4a3428\" stroke-width=\"4.0\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"61.599999999999994\" cy=\"125.2\" rx=\"10.4\" ry=\"6.4\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"138.4\" cy=\"125.2\" rx=\"10.4\" ry=\"6.4\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>";
+const BLESSINGS = ["圣诞快乐！愿你的冬天有热可可、有拥抱、有人陪。", "平安夜快乐，愿你所有的愿望都被圣诞老人听见。", "愿你被这个世界温柔以待，圣诞快乐呀。", "雪会停，天会晴，好运正在派送中，圣诞快乐！", "愿你的圣诞袜里，装满糖果和好消息。", "新的一年，愿你眼里有光，心里有糖。", "叮叮当，好运到！愿你天天开心，事事顺意。", "愿寒冷的冬天里，你总有热乎乎的小确幸。", "圣诞快乐！明年也要一起吃蛋糕呀。", "愿你成为自己的圣诞老人，把愿望一个个实现。", "这个圣诞，想把最甜的祝福都留给你，因为喜欢你。", "平安夜的星星都亮了，我的喜欢也藏不住了，圣诞快乐。"];
+let selTpl = 0, selBless = 0, posterBlob = null, curCard = null, viewIdx = 0;
+
+function show(id){
+  ['home','make','baking','result','album','receive'].forEach(function(s){
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+  window.scrollTo(0,0);
+}
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+/* 飘雪背景 */
+(function(){
+  const bg = document.getElementById('snowbg');
+  for(let i=0;i<36;i++){
+    const e = document.createElement('span'); e.textContent = i%5===0 ? '✨' : '❄';
+    e.style.cssText = 'position:absolute;color:#fff;text-shadow:0 0 8px #bcd8ff;opacity:'+(0.45+Math.random()*0.5)+
+      ';animation:fall '+(7+Math.random()*8)+'s linear infinite;animation-delay:-'+(Math.random()*10)+
+      's;left:'+(Math.random()*98)+'%;top:-6%;font-size:'+(12+Math.random()*20)+'px';
+    bg.appendChild(e);
+  }
+})();
+/* 模板图鉴 */
+function tplHTML(clickable){
+  return TEMPLATES.map(function(t,i){
+    return '<div class="tpl'+(i===selTpl?' sel':'')+'" '+(clickable?'onclick="pickTpl('+i+')"':'')+'>'+MASCOTS[i]+'<span>'+t.name+'</span></div>';
+  }).join('');
+}
+function renderTpls(){
+  document.getElementById('tplgrid').innerHTML = tplHTML(false);
+  document.getElementById('tplgrid2').innerHTML = tplHTML(true);
+  updateAlbumCount();
+}
+function pickTpl(i){ selTpl = i; renderTpls(); }
+function renderBless(){
+  document.getElementById('blesslist').innerHTML = BLESSINGS.map(function(b,i){
+    return '<button class="bless'+(i===selBless?' sel':'')+'" onclick="pickBless('+i+')">'+b+'</button>';
+  }).join('');
+}
+function pickBless(i){ selBless = i; document.getElementById('customBless').value=''; renderBless(); }
+function goMake(){ renderTpls(); renderBless(); show('make'); }
+
+/* 卡册存储 */
+function loadAlbum(){
+  try{ return JSON.parse(localStorage.getItem('xmasAlbum') || '[]'); }catch(e){ return []; }
+}
+function saveAlbum(a){ try{ localStorage.setItem('xmasAlbum', JSON.stringify(a)); }catch(e){} }
+function collectedTpls(a){
+  const s = {}; a.forEach(function(c){ if(c.tpl >= 0) s[c.tpl] = 1; });
+  return Object.keys(s).length;
+}
+function updateAlbumCount(){
+  const a = loadAlbum();
+  document.getElementById('albumcount').textContent = a.length ? '（'+a.length+' 张）' : '';
+}
+function goAlbum(){
+  const a = loadAlbum(), got = collectedTpls(a);
+  document.getElementById('albumsub').textContent = '已收藏 '+a.length+' 张贺卡 · 集齐进度 '+got+' / 8 款';
+  document.getElementById('albumprog').style.width = (got/8*100)+'%';
+  document.getElementById('albumtip').textContent = got >= 8
+    ? '🎉 8 款集齐！隐藏款「圣诞老人亲签卡」已解锁，就在卡册里'
+    : '再集 '+(8-got)+' 款模板，解锁隐藏款「圣诞老人亲签卡」🎅';
+  document.getElementById('albumempty').classList.toggle('hidden', a.length > 0);
+  const grid = document.getElementById('albumgrid'); grid.innerHTML = '';
+  a.forEach(function(c,i){
+    const d = document.createElement('div'); d.className = 'mini';
+    d.innerHTML = '<p>加载中…</p>';
+    d.onclick = function(){ openViewer(i); };
+    grid.appendChild(d);
+    renderCard(c, function(url){
+      d.innerHTML = '<img src="'+url+'" alt="贺卡"><p>'+(c.tpl<0?'🎅 隐藏款':TEMPLATES[c.tpl].name)+' · 给'+escapeHtml(c.to)+'</p>';
+    });
+  });
+  show('album');
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function openViewer(i){
+  const a = loadAlbum(); if(!a.length) return;
+  viewIdx = (i + a.length) % a.length;
+  renderCard(a[viewIdx], function(url){
+    const img = document.getElementById('viewerimg');
+    img.src = url;
+    img.classList.remove('reveal'); void img.offsetWidth; img.classList.add('reveal');
+    document.getElementById('viewer').classList.remove('hidden');
+  });
+}
+function viewNav(d){ openViewer(viewIdx + d); }
+function closeViewer(){ document.getElementById('viewer').classList.add('hidden'); }
+
+/* 生成贺卡 */
+function generate(){
+  const to = document.getElementById('toName').value.trim() || '亲爱的你';
+  const from = document.getElementById('fromName').value.trim() || '舒芙蕾';
+  const custom = document.getElementById('customBless').value.trim();
+  const bless = custom || BLESSINGS[selBless];
+  curCard = { tpl: selTpl, to: to, from: from, bless: bless, ts: Date.now() };
+  show('baking');
+  setTimeout(function(){ finishGenerate(); }, 1400);
+}
+function addToAlbum(card){
+  const a = loadAlbum();
+  const before = collectedTpls(a);
+  a.unshift(card);
+  const after = collectedTpls(a);
+  let unlocked = false;
+  if(after >= 8 && before < 8){
+    unlocked = true;
+    a.unshift({ tpl: -1, to: card.from, from: '圣诞老人', bless: '恭喜你集齐 8 款圣诞贺卡！愿你的圣诞袜里装满好运，新的一年甜甜的。', ts: Date.now() });
+  }
+  saveAlbum(a); updateAlbumCount();
+  return {after: after, unlocked: unlocked};
+}
+function finishGenerate(){
+  const r = addToAlbum(curCard);
+  const after = r.after, unlocked = r.unlocked;
+  renderCard(curCard, function(url, blob){
+    posterBlob = blob;
+    const img = document.getElementById('posterimg'); img.src = url;
+    document.getElementById('collectmsg').innerHTML = unlocked
+      ? '🎉 <b>8 款集齐啦！</b><br>隐藏款「圣诞老人亲签卡」已解锁，<br>去卡册里看看吧 🎅'
+      : '这张卡已存进你的圣诞卡册 📖<br>集齐进度 <b>'+after+' / 8</b> 款'+(after>=8?'，隐藏款已解锁🎅':'，再集 '+(8-after)+' 款解锁圣诞老人亲签卡');
+    show('result');
+    const wrap = document.getElementById('posterwrap');
+    wrap.classList.remove('reveal'); void wrap.offsetWidth; wrap.classList.add('reveal');
+    sparkle(); confetti();
+  });
+}
+/* canvas 海报渲染（结果页与卡册缩略图共用） */
+function wrapText(x, text, maxW){
+  const lines = []; let line = '';
+  for(const ch of text){
+    if(x.measureText(line + ch).width > maxW && line){ lines.push(line); line = ch; }
+    else line += ch;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function renderCard(card, cb){
+  const c = document.getElementById('poster'), x = c.getContext('2d');
+  const isSanta = card.tpl < 0;
+  const t = isSanta ? {name:'圣诞老人亲签卡', color:'#e63946', bg:['#ffeef0','#fff8e0'], tag:'隐藏款 · 集齐专属'} : TEMPLATES[card.tpl];
+  const g = x.createLinearGradient(0,0,0,1440);
+  g.addColorStop(0, t.bg[0]); g.addColorStop(1, t.bg[1]);
+  x.fillStyle = g; x.fillRect(0,0,1080,1440);
+  /* 雪花点缀 */
+  x.fillStyle = 'rgba(255,255,255,.85)';
+  let seed = 42;
+  const rnd = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+  for(let i=0;i<70;i++){ x.beginPath(); x.arc(rnd()*1080, rnd()*1440, 3+rnd()*7, 0, 7); x.fill(); }
+  /* 白卡 */
+  x.fillStyle = 'rgba(255,255,255,.94)';
+  roundRect(x, 70, 70, 940, 1300, 56); x.fill();
+  x.strokeStyle = t.color; x.lineWidth = 5; x.setLineDash([16,14]);
+  roundRect(x, 100, 100, 880, 1240, 44); x.stroke(); x.setLineDash([]);
+  x.textAlign = 'center';
+  x.fillStyle = t.color; x.font = '700 46px sans-serif';
+  x.fillText('🎄 Merry Christmas 🎄', 540, 190);
+  x.fillStyle = '#4a3428'; x.font = '700 58px sans-serif';
+  x.fillText('亲爱的 ' + card.to, 540, 278);
+  const img = new Image();
+  const finish = function(){
+    x.fillStyle = '#6b4a38'; x.font = '500 47px sans-serif';
+    const lines = wrapText(x, card.bless, 760).slice(0,4);
+    lines.forEach(function(l,i){ x.fillText(l, 540, 920 + i*72); });
+    const yEnd = 920 + lines.length*72;
+    x.fillStyle = t.color; x.font = '700 44px sans-serif';
+    x.fillText('—— ' + card.from, 540, Math.min(yEnd + 46, 1210));
+    x.font = '600 36px sans-serif'; x.fillStyle = '#b08d7a';
+    x.fillText(t.tag + ' · 小红书搜「舒芙蕾」做同款', 540, 1300);
+    const url = c.toDataURL('image/png');
+    if(c.toBlob) c.toBlob(function(b){ cb(url, b); }, 'image/png'); else cb(url, null);
+  };
+  img.onload = function(){ x.drawImage(img, 300, 320, 480, 480); finish(); };
+  img.onerror = function(){ x.font = '300px sans-serif'; x.fillText('🎄', 540, 700); finish(); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isSanta ? SANTA : MASCOTS[card.tpl]);
+}
+function roundRect(x, a, b, w, h, r){
+  x.beginPath();
+  x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath();
+}
+function sparkle(){
+  const box = document.getElementById('sparkles'); box.innerHTML = '';
+  for(let i=0;i<26;i++){
+    const s = document.createElement('span'); s.className = 'spark'; s.textContent = i%3 ? '✦' : '♥';
+    s.style.cssText = 'left:'+(Math.random()*96)+'%;top:'+(Math.random()*92)+'%;font-size:'+(16+Math.random()*26)+'px;animation-delay:'+(Math.random()*0.7)+'s';
+    box.appendChild(s);
+  }
+}
+function confetti(){
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  document.body.appendChild(cv);
+  const x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ['#e63946','#2d9d6e','#ffd60a','#ff8fab','#8ea7e9','#ffffff'];
+  const ps = [];
+  for(let i=0;i<130;i++){
+    const side = i%2 ? 0 : cv.width;
+    ps.push({x:side, y:cv.height*0.72, vx:(side?-1:1)*(3+Math.random()*8), vy:-(7+Math.random()*9),
+      s:5+Math.random()*8, c:colors[i%colors.length], r:Math.random()*7, vr:(Math.random()-0.5)*0.3});
+  }
+  let t0 = performance.now();
+  (function frame(now){
+    const dt = Math.min((now-t0)/16.7, 3); t0 = now;
+    x.clearRect(0,0,cv.width,cv.height);
+    let alive = false;
+    ps.forEach(function(p){
+      p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 0.32*dt; p.r += p.vr*dt;
+      if(p.y < cv.height+30) alive = true;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle = p.c;
+      x.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62); x.restore();
+    });
+    if(alive) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+/* 分享：系统面板多级尝试，无提示框 */
+async function sharePoster(){
+  const text = '🎄 我给你做了一张圣诞贺卡！在小红书搜「舒芙蕾」也能做同款，集齐8款解锁圣诞老人亲签卡✨';
+  if(!posterBlob){
+    try{ const res = await fetch(document.getElementById('posterimg').src); posterBlob = await res.blob(); }catch(e){}
+  }
+  const file = posterBlob ? new File([posterBlob], '圣诞贺卡.png', {type:'image/png'}) : null;
+  const tries = [];
+  if(file) tries.push({files:[file], text:text});
+  if(file) tries.push({files:[file]});
+  tries.push({text:text});
+  if(navigator.share){
+    for(const data of tries){
+      try{
+        if(data.files && navigator.canShare && !navigator.canShare(data)) continue;
+        await navigator.share(data); return;
+      }catch(e){ if(e && e.name === 'AbortError') return; }
+    }
+  }
+  copyText(text);
+  toast('文案已复制，长按贺卡图片就能发给朋友 🎄');
+}
+/* 专属链接分享：贺卡内容编码进 URL hash，无服务器 */
+function cardLink(card){
+  const base = location.origin + location.pathname;
+  return base + '#t=' + card.tpl +
+    '&to=' + encodeURIComponent(card.to) +
+    '&msg=' + encodeURIComponent(card.bless) +
+    '&from=' + encodeURIComponent(card.from);
+}
+async function shareLink(){
+  if(!curCard) return;
+  const url = cardLink(curCard);
+  const text = '🎄 ' + curCard.to + '，我给你做了一张圣诞贺卡，打开就能收进你的卡册！';
+  if(navigator.share){
+    try{ await navigator.share({title:'电子圣诞贺卡', text:text, url:url}); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  copyText(text + ' ' + url);
+  toast('专属链接已复制，发给朋友就能收卡 🔗');
+}
+let recvCard = null;
+function parseHashCard(){
+  const h = location.hash.replace(/^#/, '');
+  if(!h) return null;
+  const q = {};
+  h.split('&').forEach(function(kv){
+    const i = kv.indexOf('=');
+    if(i > 0){ try{ q[kv.slice(0,i)] = decodeURIComponent(kv.slice(i+1)); }catch(e){} }
+  });
+  const t = parseInt(q.t, 10);
+  if(isNaN(t) || t < 0 || t > 7 || !q.msg) return null;
+  return { tpl: t, to: (q.to || '亲爱的你').slice(0,10), from: (q.from || '朋友').slice(0,10),
+           bless: q.msg.slice(0,60), ts: Date.now() };
+}
+function collectReceived(){
+  if(!recvCard) return;
+  const r = addToAlbum(recvCard);
+  toast(r.unlocked ? '🎉 集齐8款，圣诞老人亲签卡解锁！' : '已收进你的圣诞卡册 📖');
+  history.replaceState(null, '', location.pathname);
+  goAlbum();
+}
+function copyShareText(){
+  copyText('🎄 平安夜快乐！我用「舒芙蕾」的电子圣诞贺卡给朋友做了卡，还集齐了卡册。在小红书搜舒芙蕾做同款，集齐8款解锁圣诞老人亲签卡✨');
+  const b = document.getElementById('copybtn'); b.textContent = '已复制 ✓';
+  setTimeout(function(){ b.textContent = '复制发圈文案'; }, 2000);
+}
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(function(){}); }
+  else{
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove();
+  }
+}
+renderTpls();
+(function(){
+  recvCard = parseHashCard();
+  if(recvCard){
+    document.getElementById('recvtitle').textContent = '🎁 ' + recvCard.from + ' 给你做了一张圣诞贺卡';
+    renderCard(recvCard, function(url){
+      document.getElementById('recvimg').src = url;
+      show('receive');
+      const wrap = document.getElementById('recvwrap');
+      wrap.classList.remove('reveal'); void wrap.offsetWidth; wrap.classList.add('reveal');
+      const box = document.getElementById('recvsparkles'); box.innerHTML = '';
+      for(let i=0;i<26;i++){
+        const sp = document.createElement('span'); sp.className = 'spark'; sp.textContent = i%3 ? '✦' : '♥';
+        sp.style.cssText = 'left:'+(Math.random()*96)+'%;top:'+(Math.random()*92)+'%;font-size:'+(16+Math.random()*26)+'px;animation-delay:'+(Math.random()*0.7)+'s';
+        box.appendChild(sp);
+      }
+      confetti();
+    });
+  }
+})();
+</script>
+</body>
+</html>
