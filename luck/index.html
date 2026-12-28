@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测测你的2027开运小动物</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff6ec,#ffe9f0 55%,#f3eaff);min-height:100vh;color:#4a3428}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .card{background:rgba(255,255,255,.88);border-radius:24px;padding:28px 22px;box-shadow:0 12px 36px rgba(190,120,90,.18)}
+  h1{font-size:30px;line-height:1.35;text-align:center}
+  .sub{text-align:center;color:#9a7a68;margin:14px 0 6px;line-height:1.7;font-size:15px}
+  .badge{display:block;width:max-content;margin:0 auto 16px;background:#ff8fab;color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;background:linear-gradient(90deg,#ff8fab,#ffb26b);color:#fff;cursor:pointer;margin-top:18px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:#d96c85;border:2px solid #ffc2d1}
+  input{width:100%;padding:15px;border:2px solid #ffd6c2;border-radius:14px;font-size:16px;text-align:center;outline:none;background:#fffdf9}
+  .tip{text-align:center;color:#b08d7a;font-size:13px;margin-top:14px;line-height:1.7}
+  .bar{height:10px;background:#ffe3d3;border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fab,#ffb26b);border-radius:999px;transition:width .3s}
+  .qno{color:#d96c85;font-weight:700;font-size:14px;margin-bottom:10px}
+  .q{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:20px}
+  .opt{display:block;width:100%;text-align:left;background:#fffdf9;border:2px solid #ffe0cc;border-radius:16px;padding:15px 16px;font-size:16px;line-height:1.5;margin-bottom:12px;cursor:pointer;color:#4a3428}
+  .opt:active{border-color:#ff8fab;background:#fff0f4}
+  .back{background:none;border:0;color:#b08d7a;font-size:14px;cursor:pointer;margin-top:4px}
+  .emoji{font-size:76px;text-align:center;line-height:1.2}
+  .rname{font-size:32px;font-weight:800;text-align:center;margin:6px 0}
+  .match{text-align:center;color:#d96c85;font-weight:700;font-size:17px}
+  .quote{text-align:center;font-size:17px;line-height:1.7;margin:16px 4px;color:#6b4a38}
+  .dim{margin:13px 0}
+  .dim label{display:flex;justify-content:space-between;font-size:14px;color:#8a6752;margin-bottom:5px}
+  .dim .track{height:9px;background:#ffe9dd;border-radius:999px;overflow:hidden}
+  .dim .fill{height:100%;background:linear-gradient(90deg,#ffb26b,#ff8fab);border-radius:999px}
+  .desc{line-height:1.85;font-size:15px;color:#6b4a38;margin-top:16px}
+  .hidden{display:none}
+  @keyframes cardReveal{0%{transform:perspective(900px) rotateY(88deg) rotate(-6deg) scale(.6);opacity:0}55%{transform:perspective(900px) rotateY(-14deg) rotate(2deg) scale(1.05);opacity:1}75%{transform:perspective(900px) rotateY(6deg) scale(.98)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
+  .reveal{animation:cardReveal 1.15s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
+  @keyframes twinkle{0%{transform:scale(0) rotate(0deg);opacity:0}35%{opacity:1}60%{transform:scale(1.5) rotate(70deg);opacity:1}100%{transform:scale(0) rotate(140deg) translateY(-46px);opacity:0}}
+  @keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg)}}
+  @keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg) scale(1.08)}}
+  .bouncecake{display:inline-block;animation:bounceCake .7s ease-in-out infinite}
+  @keyframes shineSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+  .shine{position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shineSweep 1.1s ease .55s both;pointer-events:none;border-radius:24px}
+  .spark{position:absolute;color:#ffb703;text-shadow:0 0 12px #ffd60a,0 0 26px #ff8fab;animation:twinkle 1.6s ease-out both;line-height:1}
+  footer{text-align:center;color:#c4a48f;font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="floatbg" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0"></div>
+<div class="wrap" style="position:relative;z-index:1">
+  <!-- 解锁页 -->
+  <section id="lock" class="card">
+    <span class="badge">16 道题 · 3 分钟 · 8 种结果</span>
+    <h1>测测你的2027<br>开运小动物 🧧</h1>
+    <p class="sub">是好运爆棚的锦鲤本鲤，还是稳稳幸福的小乌龟？<br>凭第一感觉选，揭晓你的专属开运卡 ✨</p>
+    <div id="lineup" style="display:flex;justify-content:space-between;margin:16px 0 4px"></div>
+    <p class="tip" style="margin-top:2px">锦鲤本鲤 · 招财小福猫 · 幸运小鹿 · 月亮兔<br>元气小狗 · 治愈小熊猫 · 灵气小狐狸 · 稳稳小乌龟</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <div style="flex:1;background:#fff0f4;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#d96c85">🎴 专属揭晓卡</div>
+      <div style="flex:1;background:#fff6ec;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#e08a3c">💎 稀有度评级</div>
+      <div style="flex:1;background:#f3eaff;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:#8a6fd6">🧧 开运搭子</div>
+    </div>
+    <button class="btn" onclick="unlock()">开始测试 🧧</button>
+    <p class="tip" id="locktip">16 道题凭第一感觉选，约 3 分钟揭晓</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="card hidden">
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="qno" id="qno"></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backbtn" onclick="back()">← 上一题</button>
+  </section>
+
+  <!-- 揭晓等待：制造悬念 -->
+  <section id="baking" class="card hidden" style="text-align:center;padding:64px 22px">
+    <div style="font-size:84px" class="bouncecake">🧧</div>
+    <p style="font-size:20px;font-weight:700;margin-top:18px">正在召唤你的开运小动物…</p>
+    <p class="tip">好运加载中 · 锦鲤游动中 · 星星撒落中 ✨</p>
+  </section>
+  <!-- 结果页：第一屏就是可直接长按保存/转发的海报图 -->
+  <section id="result" class="hidden">
+    <div id="posterwrap" style="position:relative">
+      <img id="posterimg" alt="我的2027开运小动物海报" style="width:100%;border-radius:24px;box-shadow:0 16px 44px rgba(217,108,133,.35);display:block">
+      <div class="shine"></div><div id="sparkles" style="position:absolute;inset:0;pointer-events:none;overflow:visible"></div>
+    </div>
+    <p class="tip" style="margin-top:12px" id="sharetip">👆 长按图片就能保存 / 发给朋友</p>
+    <button class="btn" onclick="sharePoster()">✨ 分享此卡片给朋友 ✨</button>
+    <button class="btn ghost" onclick="copyShareText()" id="copybtn">复制发圈文案</button>
+    <div class="card" style="margin-top:18px">
+      <div class="rname" id="rname" style="font-size:24px"></div>
+      <p class="quote" id="rquote"></p>
+      <div id="dims"></div>
+      <p class="desc" id="rdesc"></p>
+      <div id="collect" style="background:#fff6ec;border-radius:16px;padding:14px;margin-top:16px;text-align:center;line-height:1.9"></div>
+      <button class="btn ghost" onclick="restart()">再测一次</button>
+    </div>
+  </section>
+  <footer>本测试为趣味娱乐与自我探索，不构成心理测评或任何专业建议。<br>© 舒芙蕾的开运小动物测试</footer>
+</div>
+<canvas id="poster" width="1080" height="1440" class="hidden"></canvas>
+<script>
+const MASCOTS = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 18 Q66 34 74 62 Q100 48 126 62 Q134 34 100 18Z\" fill=\"#ffb703\"/><path d=\"M34 104 Q8 88 12 118 Q16 142 40 134Z\" fill=\"#ff8c42\"/><path d=\"M166 104 Q192 88 188 118 Q184 142 160 134Z\" fill=\"#ff8c42\"/><ellipse cx=\"100\" cy=\"112\" rx=\"66\" ry=\"60\" fill=\"#ff6b4a\"/><ellipse cx=\"100\" cy=\"134\" rx=\"40\" ry=\"34\" fill=\"#fff1e6\"/><path d=\"M58 84 Q74 96 58 108 M142 84 Q126 96 142 108 M76 66 Q90 76 76 88 M124 66 Q110 76 124 88\" stroke=\"#e63946\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" opacity=\".55\"/><circle cx=\"100\" cy=\"52\" r=\"15\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"4\"/><rect x=\"94\" y=\"46\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff6ec\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"104\" r=\"6\" fill=\"#4a3428\"/><ellipse cx=\"100\" cy=\"122\" rx=\"8\" ry=\"10\" fill=\"#c9184a\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><circle cx=\"30\" cy=\"52\" r=\"9\" fill=\"#bde0fe\" opacity=\".8\"/><circle cx=\"170\" cy=\"40\" r=\"12\" fill=\"#bde0fe\" opacity=\".8\"/><circle cx=\"182\" cy=\"66\" r=\"7\" fill=\"#bde0fe\" opacity=\".8\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M46 62 L38 18 L84 40Z\" fill=\"#ffb26b\"/><path d=\"M154 62 L162 18 L116 40Z\" fill=\"#ffb26b\"/><path d=\"M52 54 L47 30 L74 43Z\" fill=\"#ffb3c6\"/><path d=\"M148 54 L153 30 L126 43Z\" fill=\"#ffb3c6\"/><circle cx=\"100\" cy=\"110\" r=\"64\" fill=\"#fff3e2\" stroke=\"#ffd6a5\" stroke-width=\"4\"/><path d=\"M78 54 Q82 66 78 76 M100 50 L100 64 M122 54 Q118 66 122 76\" stroke=\"#ffb26b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"86\" r=\"17\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"4\"/><rect x=\"93\" y=\"79\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#fff6ec\"/><path d=\"M52 156 Q100 178 148 156 L148 168 Q100 190 52 168Z\" fill=\"#e63946\"/><circle cx=\"100\" cy=\"172\" r=\"11\" fill=\"#ffd60a\" stroke=\"#f4b400\" stroke-width=\"3\"/><circle cx=\"74\" cy=\"116\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"116\" r=\"6\" fill=\"#4a3428\"/><path d=\"M89 130 Q100 142 111 130\" stroke=\"#4a3428\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"130\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"130\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M62 52 Q44 30 34 34 Q46 44 44 56 Q34 50 26 56 Q40 66 54 68Z\" fill=\"#b08968\"/><path d=\"M138 52 Q156 30 166 34 Q154 44 156 56 Q166 50 174 56 Q160 66 146 68Z\" fill=\"#b08968\"/><ellipse cx=\"42\" cy=\"84\" rx=\"20\" ry=\"12\" fill=\"#e6ccb2\" transform=\"rotate(-30 42 84)\"/><ellipse cx=\"158\" cy=\"84\" rx=\"20\" ry=\"12\" fill=\"#e6ccb2\" transform=\"rotate(30 158 84)\"/><ellipse cx=\"100\" cy=\"112\" rx=\"60\" ry=\"62\" fill=\"#ddb892\"/><ellipse cx=\"100\" cy=\"140\" rx=\"34\" ry=\"26\" fill=\"#fff3e2\"/><circle cx=\"64\" cy=\"82\" r=\"5\" fill=\"#fff3e2\"/><circle cx=\"136\" cy=\"82\" r=\"5\" fill=\"#fff3e2\"/><circle cx=\"100\" cy=\"70\" r=\"5\" fill=\"#fff3e2\"/><g transform=\"translate(148 62)\"><circle cx=\"0\" cy=\"-9\" r=\"8\" fill=\"#ff8fab\"/><circle cx=\"9\" cy=\"0\" r=\"8\" fill=\"#ff8fab\"/><circle cx=\"0\" cy=\"9\" r=\"8\" fill=\"#ff8fab\"/><circle cx=\"-9\" cy=\"0\" r=\"8\" fill=\"#ff8fab\"/><circle r=\"6\" fill=\"#ffd60a\"/></g><circle cx=\"74\" cy=\"106\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"106\" r=\"6\" fill=\"#4a3428\"/><ellipse cx=\"100\" cy=\"130\" rx=\"9\" ry=\"6\" fill=\"#9c6644\"/><path d=\"M100 136 Q100 144 90 146 M100 136 Q100 144 110 146\" stroke=\"#4a3428\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"120\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"120\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><ellipse cx=\"70\" cy=\"48\" rx=\"17\" ry=\"44\" fill=\"#ffffff\" stroke=\"#ffd6e0\" stroke-width=\"4\"/><ellipse cx=\"130\" cy=\"48\" rx=\"17\" ry=\"44\" fill=\"#ffffff\" stroke=\"#ffd6e0\" stroke-width=\"4\"/><ellipse cx=\"70\" cy=\"52\" rx=\"8\" ry=\"32\" fill=\"#ffb3c6\"/><ellipse cx=\"130\" cy=\"52\" rx=\"8\" ry=\"32\" fill=\"#ffb3c6\"/><circle cx=\"100\" cy=\"126\" r=\"56\" fill=\"#ffffff\" stroke=\"#ffd6e0\" stroke-width=\"4\"/><path d=\"M146 66 a20 20 0 1 0 12 34 a16 16 0 1 1 -12 -34Z\" fill=\"#ffd60a\"/><path d=\"M40 92 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z\" fill=\"#ffb703\"/><circle cx=\"74\" cy=\"122\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"122\" r=\"6\" fill=\"#4a3428\"/><path d=\"M92 138 Q100 144 108 138 M100 140 L100 148\" stroke=\"#4a3428\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"94\" y=\"148\" width=\"12\" height=\"10\" rx=\"3\" fill=\"#ffffff\" stroke=\"#ffd6e0\" stroke-width=\"2\"/><ellipse cx=\"52\" cy=\"136\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"136\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><ellipse cx=\"40\" cy=\"102\" rx=\"20\" ry=\"42\" fill=\"#b08968\" transform=\"rotate(14 40 102)\"/><ellipse cx=\"160\" cy=\"102\" rx=\"20\" ry=\"42\" fill=\"#b08968\" transform=\"rotate(-14 160 102)\"/><circle cx=\"100\" cy=\"106\" r=\"62\" fill=\"#fff3e2\" stroke=\"#e6ccb2\" stroke-width=\"4\"/><ellipse cx=\"100\" cy=\"132\" rx=\"32\" ry=\"24\" fill=\"#ffffff\"/><path d=\"M46 158 Q100 182 154 158 L154 176 Q100 198 46 176Z\" fill=\"#e63946\"/><path d=\"M132 172 L146 172 L142 196 L128 190Z\" fill=\"#c9184a\"/><circle cx=\"74\" cy=\"100\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"100\" r=\"6\" fill=\"#4a3428\"/><ellipse cx=\"100\" cy=\"122\" rx=\"10\" ry=\"7\" fill=\"#4a3428\"/><path d=\"M88 136 Q100 144 112 136 Q110 156 100 156 Q90 156 88 136Z\" fill=\"#ff8fab\"/><ellipse cx=\"52\" cy=\"114\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"114\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M48 66 L36 22 L86 42Z\" fill=\"#bc4749\"/><path d=\"M152 66 L164 22 L114 42Z\" fill=\"#bc4749\"/><path d=\"M54 56 L48 34 L76 46Z\" fill=\"#fff3e2\"/><path d=\"M146 56 L152 34 L124 46Z\" fill=\"#fff3e2\"/><circle cx=\"100\" cy=\"112\" r=\"64\" fill=\"#d97b4f\"/><ellipse cx=\"100\" cy=\"122\" rx=\"48\" ry=\"44\" fill=\"#fff3e2\"/><path d=\"M62 92 Q58 116 66 132 M138 92 Q142 116 134 132\" stroke=\"#bc4749\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"62\" r=\"7\" fill=\"#ffd60a\"/><circle cx=\"74\" cy=\"112\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"112\" r=\"6\" fill=\"#4a3428\"/><ellipse cx=\"100\" cy=\"130\" rx=\"8\" ry=\"6\" fill=\"#6b3a2a\"/><path d=\"M88 142 Q100 150 112 142\" stroke=\"#4a3428\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"126\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"126\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M50 70 L34 14 L92 44Z\" fill=\"#f4842c\"/><path d=\"M150 70 L166 14 L108 44Z\" fill=\"#f4842c\"/><path d=\"M54 58 L46 28 L80 46Z\" fill=\"#4a3428\"/><path d=\"M146 58 L154 28 L120 46Z\" fill=\"#4a3428\"/><path d=\"M38 96 Q40 150 100 178 Q160 150 162 96 Q162 52 100 50 Q38 52 38 96Z\" fill=\"#fb923c\"/><path d=\"M52 118 Q70 158 100 172 Q130 158 148 118 Q124 132 100 130 Q76 132 52 118Z\" fill=\"#fff7ea\"/><path d=\"M100 34 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z\" fill=\"#ffd60a\"/><circle cx=\"74\" cy=\"104\" r=\"6\" fill=\"#4a3428\"/><path d=\"M116 104 Q126 112 136 104\" stroke=\"#4a3428\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"100\" cy=\"128\" rx=\"8\" ry=\"6\" fill=\"#4a3428\"/><path d=\"M88 140 Q100 148 112 140\" stroke=\"#4a3428\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"118\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><ellipse cx=\"38\" cy=\"156\" rx=\"18\" ry=\"12\" fill=\"#95d5b2\"/><ellipse cx=\"162\" cy=\"156\" rx=\"18\" ry=\"12\" fill=\"#95d5b2\"/><path d=\"M28 158 Q30 76 100 72 Q170 76 172 158 Q100 176 28 158Z\" fill=\"#52b788\"/><path d=\"M58 158 Q62 96 100 92 Q138 96 142 158\" fill=\"none\" stroke=\"#2d6a4f\" stroke-width=\"5\"/><path d=\"M34 126 Q100 108 166 126\" fill=\"none\" stroke=\"#2d6a4f\" stroke-width=\"5\"/><circle cx=\"100\" cy=\"58\" r=\"34\" fill=\"#b7e4c7\"/><g transform=\"translate(138 34)\" fill=\"#40916c\"><circle cx=\"-7\" cy=\"-7\" r=\"8\"/><circle cx=\"7\" cy=\"-7\" r=\"8\"/><circle cx=\"-7\" cy=\"7\" r=\"8\"/><circle cx=\"7\" cy=\"7\" r=\"8\"/></g><path d=\"M138 40 Q146 54 142 64\" stroke=\"#2d6a4f\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"54\" r=\"6\" fill=\"#4a3428\"/><circle cx=\"126\" cy=\"54\" r=\"6\" fill=\"#4a3428\"/><path d=\"M89 68 Q100 80 111 68\" stroke=\"#4a3428\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"52\" cy=\"68\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/><ellipse cx=\"148\" cy=\"68\" rx=\"13\" ry=\"8\" fill=\"#ffb3c6\" opacity=\".9\"/></svg>"];
+const DIMS = ["财运", "桃花运", "贵人运", "行动力", "治愈力", "反差感"];
+// 每题4选项: [文本,[财运,桃花,贵人,行动,治愈,反差],结果票]
+const QS = [["2027年你最想许什么愿？", [["暴富暴富，钱包鼓鼓", [3, 3, 3, 2, 3, 1], 1], ["遇见对的人，甜甜的", [3, 3, 3, 2, 3, 2], 2], ["去看更大的世界", [3, 3, 3, 4, 2, 2], 4], ["好运砸中我，躺赢一年", [4, 2, 3, 2, 3, 2], 0]]], ["跨年夜你打算怎么过？", [["宅家吃火锅看晚会，稳稳的", [3, 2, 3, 1, 3, 2], 7], ["和朋友出去嗨，倒计时狂欢", [2, 3, 3, 4, 3, 1], 4], ["和喜欢的人一起看烟花", [2, 4, 2, 2, 4, 2], 3], ["临时起意，说走就走", [3, 3, 3, 3, 1, 3], 6]]], ["收到一个大红包，你先干嘛？", [["存起来，看着数字涨就开心", [4, 2, 3, 2, 3, 2], 1], ["请朋友吃顿好的，快乐共享", [2, 3, 3, 1, 4, 2], 5], ["给家人买份礼物", [2, 3, 4, 2, 3, 1], 2], ["先放着，过几天再决定花不花", [3, 2, 2, 2, 3, 2], 7]]], ["朋友心情不好来找你，你？", [["陪她吃甜品，抱抱治愈一切", [2, 3, 3, 2, 3, 2], 5], ["静静听她说，做她的树洞", [3, 2, 4, 2, 3, 2], 2], ["拉她出门散心，动起来就好了", [3, 3, 3, 3, 3, 2], 4], ["发一堆可爱表情包逗她笑", [1, 4, 3, 2, 4, 1], 3]]], ["选一样开运小物带在身上？", [["金色小锦鲤挂件", [4, 3, 2, 2, 3, 2], 0], ["招财猫摆件放桌上", [4, 3, 3, 2, 2, 2], 1], ["星星耳钉，闪闪惹人爱", [3, 2, 3, 3, 2, 3], 6], ["四叶草书签，低调有福气", [3, 2, 3, 1, 3, 2], 7]]], ["2027想去旅行，你的风格是？", [["做足攻略，拍美美的照片", [2, 3, 4, 2, 3, 1], 2], ["随缘走走，说不定撞大运", [4, 3, 2, 2, 3, 2], 0], ["和朋友自驾，热热闹闹", [3, 3, 3, 4, 2, 2], 4], ["找个小镇住几天，慢慢逛", [3, 1, 3, 2, 3, 2], 7]]], ["遇到一个棘手难题，你会？", [["换个角度，机灵地绕过去", [3, 3, 3, 2, 2, 3], 6], ["不慌，一步一步稳稳解决", [2, 2, 3, 2, 3, 1], 7], ["先算算成本，怎么划算怎么来", [4, 3, 2, 2, 3, 2], 1], ["请教厉害的人，借力使力", [3, 3, 4, 2, 2, 2], 2]]], ["新年第一套穿搭，你选？", [["温柔奶白，月光一样的气质", [2, 3, 3, 2, 4, 2], 3], ["亮眼红裙，全场焦点", [3, 3, 3, 2, 2, 3], 6], ["运动风穿搭，元气满满出门", [2, 3, 3, 4, 3, 1], 4], ["软乎乎的毛衣，抱起来很舒服", [2, 3, 2, 2, 4, 2], 5]]], ["心动的人给你发消息，你？", [["抱着手机傻笑半天", [2, 3, 3, 2, 3, 2], 5], ["表面淡定，内心小鹿乱撞", [3, 2, 4, 2, 3, 2], 2], ["欲擒故纵，晾他三分钟", [3, 3, 3, 2, 2, 3], 6], ["直接约出来见面，冲就完了", [2, 3, 3, 4, 3, 1], 4]]], ["你的攒钱风格是？", [["每一笔都记账，钱生钱", [4, 3, 2, 2, 3, 2], 1], ["细水长流，雷打不动存一笔", [3, 2, 3, 2, 2, 2], 7], ["攒钱是为了给喜欢的人花", [2, 2, 3, 2, 4, 2], 5], ["该省省该花花，聪明消费", [3, 3, 3, 2, 2, 3], 6]]], ["朋友聚会里你通常是？", [["气氛担当，有我在就不冷场", [2, 3, 3, 4, 3, 1], 4], ["颜值担当，负责美美拍照", [2, 4, 2, 2, 4, 2], 3], ["贴心担当，谁的杯子空了都知道", [3, 3, 4, 2, 2, 2], 2], ["治愈担当，听大家讲心事", [2, 2, 3, 2, 4, 2], 5]]], ["选一束花送给2027的自己？", [["小雏菊，清新又幸运", [3, 3, 4, 1, 3, 2], 2], ["粉玫瑰，浪漫满分", [1, 4, 3, 2, 4, 1], 3], ["向日葵，暖暖的很有力量", [2, 3, 2, 2, 4, 2], 5], ["金色郁金香，富贵又特别", [4, 3, 3, 2, 2, 2], 0]]], ["计划突然被打乱，你的反应？", [["没关系，顺其自然也挺好", [3, 1, 3, 2, 3, 2], 7], ["立刻想出Plan B", [3, 3, 3, 2, 2, 3], 6], ["先动起来，边做边调整", [2, 3, 3, 4, 3, 1], 4], ["算算损失，及时止损", [4, 3, 2, 2, 3, 2], 1]]], ["别人夸你时，你最爱听哪句？", [["和你在一起好治愈", [2, 3, 3, 2, 3, 2], 5], ["你看起来就很有福气", [4, 2, 3, 2, 3, 2], 1], ["你好温柔，像月亮一样", [2, 4, 3, 1, 4, 2], 3], ["你运气真好，贵人缘爆棚", [2, 3, 4, 2, 3, 1], 2]]], ["睡前你最喜欢做什么？", [["幻想2027的好事一件件发生", [2, 4, 2, 2, 4, 2], 3], ["复盘今天，安心入睡", [3, 2, 3, 2, 2, 2], 7], ["抱着玩偶，软软地睡着", [2, 2, 3, 2, 4, 2], 5], ["转发锦鲤，睡前许个愿", [4, 3, 3, 1, 3, 2], 0]]], ["2027你给自己的关键词是？", [["好运连连，锦鲤附体", [3, 3, 3, 2, 3, 1], 0], ["搞钱搞钱，财源滚滚", [4, 3, 2, 2, 3, 2], 1], ["勇敢出发，元气满满", [3, 3, 3, 4, 2, 2], 4], ["稳稳幸福，岁岁平安", [3, 1, 3, 2, 3, 2], 7]]]];
+const RESULTS = [{"name": "锦鲤本鲤", "rarity": 7, "tags": ["天选之子", "好运爆棚", "躺赢体质"], "slogan": "好运追着我跑，2027请多指教。", "cp": "招财小福猫", "emoji": "🐟", "keyword": "好运连连", "color": "锦鲤金", "item": "金色小锦鲤挂件", "quote": "“别人许愿靠努力，我许愿靠体质。”", "profile": [88, 76, 82, 58, 70, 58], "desc": "你就是传说中的锦鲤本鲤，自带好运磁场。抽奖总有你、排队总最快、随手一选就是正确答案。2027你的财运和贵人运双双在线，记得把好运分一点给身边的人，越分享越旺哦。"}, {"name": "招财小福猫", "rarity": 13, "tags": ["福气满满", "搞钱能手", "越花越有"], "slogan": "招招手，财气就到家啦。", "cp": "锦鲤本鲤", "emoji": "🐱", "keyword": "财源滚滚", "color": "招财金", "item": "小金币手链", "quote": "“我不追钱，钱追我。”", "profile": [88, 68, 76, 54, 78, 50], "desc": "你是招财小福猫，圆圆的福气脸自带吸金体质。会赚钱也会花钱，花的每一笔都花在刀刃上。2027偏财正财一起涨，钱包鼓鼓的同时，别忘了犒劳一下努力的自己。"}, {"name": "幸运小鹿", "rarity": 12, "tags": ["贵人缘爆棚", "温柔幸运", "人见人爱"], "slogan": "走到哪里，都有人愿意帮我一把。", "cp": "月亮兔", "emoji": "🦌", "keyword": "贵人相助", "color": "奶油杏", "item": "小鹿角发夹", "quote": "“温柔的人，运气都不会太差。”", "profile": [65, 85, 90, 60, 85, 40], "desc": "你是幸运小鹿，温柔又有灵气，贵人缘好到让人羡慕。关键时刻总有人拉你一把，桃花也悄悄在路上。2027适合大胆开口、主动争取，你的好运藏在人际关系里。"}, {"name": "月亮兔", "rarity": 12, "tags": ["桃花朵朵", "温柔发光", "浪漫体质"], "slogan": "我是月亮派来人间的浪漫。", "cp": "幸运小鹿", "emoji": "🐰", "keyword": "桃花盛开", "color": "月光粉", "item": "月亮耳钉", "quote": "“心动这件事，我从来不用等。”", "profile": [58, 90, 68, 48, 88, 52], "desc": "你是月亮兔，温柔得像月光，桃花运旺到藏不住。2027会有让你心跳加速的人出现，也可能是一段关系开花结果。保持你的浪漫和真诚，月亮会把对的人送到你面前。"}, {"name": "元气小狗", "rarity": 16, "tags": ["行动力拉满", "快乐源泉", "说干就干"], "slogan": "冲就完了，好运在路上等我。", "cp": "治愈小熊猫", "emoji": "🐶", "keyword": "元气出发", "color": "活力橙", "item": "红色小围巾", "quote": "“我的好运，都是跑出来的。”", "profile": [70, 75, 80, 95, 75, 50], "desc": "你是元气小狗，行动力就是你的超能力。别人还在犹豫，你已经冲出去把机会抓在手里了。2027越动越旺，旅行、运动、新尝试都会给你带来意想不到的好运。"}, {"name": "治愈小熊猫", "rarity": 15, "tags": ["治愈系天花板", "软乎乎", "人间小太阳"], "slogan": "慢慢来，好事都在排队找我。", "cp": "元气小狗", "emoji": "🐾", "keyword": "温暖治愈", "color": "焦糖棕", "item": "毛绒小挂件", "quote": "“我什么都不用做，就已经很可爱了。”", "profile": [62, 70, 78, 42, 96, 48], "desc": "你是治愈小熊猫，软乎乎的存在本身就是一种福气。朋友心情不好第一个想到你，你的治愈力会为你换来满满的贵人缘。2027不用太拼，稳稳的幸福正在向你走来。"}, {"name": "灵气小狐狸", "rarity": 13, "tags": ["聪明机灵", "反差感拉满", "魅力四射"], "slogan": "机灵如我，好运自己找上门。", "cp": "稳稳小乌龟", "emoji": "🦊", "keyword": "灵光一闪", "color": "星光紫", "item": "星星耳钉", "quote": "“好看的皮囊千篇一律，有趣的灵魂万里挑一。”", "profile": [78, 84, 70, 72, 60, 80], "desc": "你是灵气小狐狸，聪明、机灵、反差感拉满，魅力值直接爆表。2027你的灵感和桃花一起爆发，副业、创作、搞钱都可能有惊喜。记得把聪明用在刀刃上，你就是自己的贵人。"}, {"name": "稳稳小乌龟", "rarity": 12, "tags": ["稳稳幸福", "长寿福气", "后劲十足"], "slogan": "不慌不忙，福气自来。", "cp": "灵气小狐狸", "emoji": "🐢", "keyword": "稳稳幸福", "color": "四叶草绿", "item": "四叶草书签", "quote": "“走得慢没关系，我走的每一步都算数。”", "profile": [76, 58, 82, 44, 86, 40], "desc": "你是稳稳小乌龟，不争不抢却福气最长。你的好运是细水长流型的，攒下的每一分努力2027都会连本带利还给你。健康、平安、稳稳的幸福，就是你最大的开运密码。"}];
+let idx=0, answers=[];
+(function(){document.getElementById('lineup').innerHTML=MASCOTS.map(m=>'<span style="width:11.5%;display:inline-block">'+m+'</span>').join('');
+const bg=document.getElementById('floatbg'),ems=['🧧','✨','🍀','🌙','⭐','🐾'];
+for(let i=0;i<14;i++){const e=document.createElement('span');e.textContent=ems[i%ems.length];
+e.style.cssText='position:absolute;opacity:.35;animation:floatUp '+(9+Math.random()*8)+'s linear infinite;animation-delay:-'+(Math.random()*10)+'s;left:'+(Math.random()*96)+'%;top:105%;font-size:'+(18+Math.random()*26)+'px';
+bg.appendChild(e);}})();
+function unlock(){document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  document.getElementById('prog').style.width=(idx/QS.length*100)+"%";
+  document.getElementById('qno').textContent="第 "+(idx+1)+" / "+QS.length+" 题";
+  document.getElementById('qtext').textContent=QS[idx][0];
+  const box=document.getElementById('opts');box.innerHTML="";
+  QS[idx][1].forEach(function(o,i){
+    const b=document.createElement('button');b.className='opt';b.textContent="ABCD"[i]+"．"+o[0];
+    b.onclick=function(){if(b.dataset.done)return;b.dataset.done=1;b.style.borderColor='#ff8fab';b.style.background='#fff0f4';b.style.transform='scale(.98)';answers[idx]=i;setTimeout(function(){idx++;idx<QS.length?render():showResult();},190);};
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').style.visibility=idx===0?"hidden":"visible";
+}
+function back(){if(idx>0){idx--;render();}}
+let finalResult=null, finalDims=[], finalMatch=0, posterBlob=null;
+function showResult(){
+  const sum=[0,0,0,0,0,0],votes=[0,0,0,0,0,0,0,0];
+  answers.forEach(function(a,i){QS[i][1][a][1].forEach(function(v,d){sum[d]+=v;});votes[QS[i][1][a][2]]++;});
+  const mins=[0,0,0,0,0,0],maxs=[0,0,0,0,0,0];
+  QS.forEach(function(q){for(let d=0;d<6;d++){mins[d]+=Math.min.apply(null,q[1].map(o=>o[1][d]));maxs[d]+=Math.max.apply(null,q[1].map(o=>o[1][d]));}});
+  finalDims=sum.map(function(v,d){return Math.round(38+(v-mins[d])/(maxs[d]-mins[d])*60);});
+  let best=RESULTS[0],bestVotes=-1,bestDist=1e9;
+  RESULTS.forEach(function(r,ci){
+    let dist=0;r.profile.forEach(function(p,d){dist+=Math.pow(p-finalDims[d],2);});
+    if(votes[ci]>bestVotes||(votes[ci]===bestVotes&&dist<bestDist)){bestVotes=votes[ci];bestDist=dist;best=r;}
+  });
+  finalResult=best;
+  const match=Math.min(99,88+bestVotes);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('baking').classList.remove('hidden');window.scrollTo(0,0);
+  document.getElementById('rname').textContent=best.name;
+  finalMatch=match;
+  document.getElementById('rquote').textContent=best.quote;
+  document.getElementById('rdesc').textContent=best.desc+' 你的2027关键词是「'+best.keyword+'」，幸运色'+best.color+'，开运小物是'+best.item+'。';
+  try{
+    const key='luck-collection';let got=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!got.includes(best.name))got.push(best.name);
+    localStorage.setItem(key,JSON.stringify(got));
+    const lucky=['转发锦鲤','摸摸招财猫','对月亮许愿','穿一次红色','给朋友发个小红包','晒十分钟太阳','买一束小雏菊','早点睡觉'][new Date().getDate()%8];
+    document.getElementById('collect').innerHTML='<b>🎴 开运小动物图鉴已解锁 '+got.length+' / 8</b><br><span style="font-size:26px;letter-spacing:6px">'+RESULTS.map(r=>got.includes(r.name)?r.emoji:'❔').join('')+'</span><br><span style="color:#9a7a68;font-size:14px">今日幸运小事：'+lucky+' · 集齐8种召唤锦鲤（并没有）</span>';
+  }catch(e){}
+  document.getElementById('dims').innerHTML=DIMS.map(function(d,i){
+    return '<div class="dim"><label><span>'+d+'</span><span>'+finalDims[i]+'</span></label><div class="track"><div class="fill" style="width:'+finalDims[i]+'%"></div></div></div>';
+  }).join("");
+  setTimeout(function(){document.getElementById('baking').classList.add('hidden');document.getElementById('result').classList.remove('hidden');drawPoster();confettiBurst();window.scrollTo(0,0);},1400);
+}
+function restart(){idx=0;answers=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function drawPoster(){
+  const c=document.getElementById('poster'),x=c.getContext('2d'),r=finalResult;
+  const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#fff6ec');g.addColorStop(.55,'#ffe9f0');g.addColorStop(1,'#f3eaff');
+  x.fillStyle=g;x.fillRect(0,0,1080,1440);
+  // 装饰小圆点
+  const dots=['#ffc2d1','#ffd6a5','#d8bbff','#b9fbc0'];
+  for(let i=0;i<46;i++){x.fillStyle=dots[i%4];x.globalAlpha=.5;x.beginPath();x.arc((i*197)%1080,(i*311)%1440,7+(i%3)*5,0,7);x.fill();}
+  x.globalAlpha=1;
+  x.fillStyle='rgba(255,255,255,.92)';roundRect(x,64,70,952,1210,52);x.fill();
+  x.textAlign='center';
+  x.fillStyle='#d96c85';x.font='700 42px sans-serif';
+  x.fillText('✨ 我的2027开运小动物是 ✨',540,185);
+  const mascotImg=new Image();
+  mascotImg.onload=function(){x.drawImage(mascotImg,330,200,420,420);finishPoster();};
+  mascotImg.onerror=function(){x.font='300px sans-serif';x.fillText(r.emoji,540,510);finishPoster();};
+  mascotImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MASCOTS[RESULTS.indexOf(r)]);
+  x.fillStyle='#4a3428';x.font='800 104px sans-serif';x.fillText(r.name,540,640);
+  function finishPoster(){
+  // 稀有度徽章
+  x.fillStyle='#ff8fab';roundRect(x,290,668,500,74,37);x.fill();
+  x.fillStyle='#fff';x.font='700 40px sans-serif';
+  x.fillText('只有 '+r.rarity+'% 的人测出同款',540,718);
+  x.fillStyle='#6b4a38';x.font='700 50px sans-serif';
+  wrapText(x,r.slogan,540,808,850,68);
+  // 标签
+  x.font='600 38px sans-serif';
+  const tw=r.tags.map(t=>x.measureText('# '+t).width+56);
+  let tx=540-tw.reduce((a,b)=>a+b,0)/2-16;
+  r.tags.forEach(function(t,i){
+    x.fillStyle='#fff0f4';roundRect(x,tx,880,tw[i],68,34);x.fill();
+    x.strokeStyle='#ffc2d1';x.lineWidth=3;roundRect(x,tx,880,tw[i],68,34);x.stroke();
+    x.fillStyle='#d96c85';x.fillText('# '+t,tx+tw[i]/2,926);tx+=tw[i]+16;
+  });
+  x.fillStyle='#c9184a';x.font='700 46px sans-serif';
+  x.fillText('2027关键词「'+r.keyword+'」· 幸运色 '+r.color,540,1022);
+  x.fillStyle='#9a7a68';x.font='40px sans-serif';
+  x.fillText('开运小物：'+r.item,540,1078);
+  // 最高两维大数字
+  const top=DIMS.map((d,i)=>[d,finalDims[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+  x.fillStyle='#4a3428';x.font='800 64px sans-serif';
+  x.fillText(top[0][0]+' '+top[0][1]+'  ·  '+top[1][0]+' '+top[1][1],540,1152);
+  x.fillStyle='#9a7a68';x.font='40px sans-serif';
+  x.fillText('你的开运搭子是「'+r.cp+'」，快@她一起接好运',540,1222);
+  x.fillStyle='#c4a48f';x.font='36px sans-serif';
+  x.fillText('你的开运小动物是谁？小红书搜「舒芙蕾」测同款',540,1345);
+  document.getElementById('posterimg').src=c.toDataURL('image/png');
+  c.toBlob(function(b){posterBlob=b;},'image/png');
+  if(/MicroMessenger|xiaohongshu/i.test(navigator.userAgent)){
+    document.getElementById('sharetip').textContent='👆 在微信/小红书里，长按卡片转发最快';
+  }
+  const wrap=document.getElementById('posterwrap');
+  wrap.classList.remove('reveal');void wrap.offsetWidth;wrap.classList.add('reveal');
+  const sp=document.getElementById('sparkles');sp.innerHTML='';
+  const glyphs=['✦','✧','★','✨','💖','🌟'];
+  for(let i=0;i<26;i++){
+    const el=document.createElement('span');el.className='spark';
+    el.textContent=glyphs[i%glyphs.length];
+    el.style.left=(4+Math.random()*92)+'%';el.style.top=(2+Math.random()*92)+'%';
+    el.style.fontSize=(16+Math.random()*30)+'px';
+    el.style.animationDelay=(Math.random()*0.9)+'s';
+    sp.appendChild(el);
+  }
+  }
+}
+function shareText(){
+  const r=finalResult;
+  return '我测出来是「'+r.name+'」'+r.emoji+' 只有'+r.rarity+'%的人是同款！'+r.slogan+' 2027关键词「'+r.keyword+'」，我的开运搭子是'+r.cp+'，快来测测你的2027开运小动物🧧 #开运小动物测试';
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);background:rgba(74,52,40,.92);color:#fff;padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;z-index:100;opacity:0;transition:all .35s;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(t);}
+  t.textContent=msg;requestAnimationFrame(()=>{t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';});
+  clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)';},2600);
+}
+async function sharePoster(){
+  const text=shareText();
+  // 确保图片文件就绪
+  if(!posterBlob){
+    try{const res=await fetch(document.getElementById('posterimg').src);posterBlob=await res.blob();}catch(e){}
+  }
+  const file=posterBlob?new File([posterBlob],'开运小动物-'+finalResult.name+'.png',{type:'image/png'}):null;
+  // 依次尝试：图片+文案 → 只图片 → 文案+链接，任一成功直接弹系统分享面板
+  const tries=[];
+  if(file)tries.push({files:[file],text:text});
+  if(file)tries.push({files:[file]});
+  tries.push({text:text,url:location.href});
+  tries.push({text:text});
+  if(navigator.share){
+    for(const data of tries){
+      try{
+        if(data.files && navigator.canShare && !navigator.canShare(data))continue;
+        await navigator.share(data);return;
+      }catch(e){if(e&&e.name==='AbortError')return;}
+    }
+  }
+  // 系统分享不可用（多为微信/小红书内置浏览器拦截）：复制文案+轻提示，不再弹提示框
+  copyShareText(true);
+  toast('文案已复制 ✓ 长按卡片保存，配文案发出去');
+}
+function copyShareText(silent){
+  const t=shareText();
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  if(!silent)toast('文案已复制 ✓ 去发圈吧');
+  const b=document.getElementById('copybtn');b.textContent='已复制 ✓ 去发圈吧';
+  setTimeout(()=>b.textContent='复制发圈文案',2000);
+}
+function confettiBurst(){
+  const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  cv.width=innerWidth*2;cv.height=innerHeight*2;document.body.appendChild(cv);
+  const x=cv.getContext('2d'),cols=['#ff8fab','#ffb26b','#ffd60a','#b9fbc0','#d8bbff','#ff5d8f'],glyphs=['✦','★','💖','✨'];
+  const ps=[];for(let i=0;i<130;i++){const side=i%2?0:cv.width;ps.push({x:side,y:cv.height*0.75,vx:(side?-1:1)*(4+Math.random()*11),vy:-(13+Math.random()*15),s:12+Math.random()*22,c:cols[i%cols.length],g:Math.random()<0.35?glyphs[i%glyphs.length]:null,r:Math.random()*6.3,vr:(Math.random()-0.5)*0.35});}
+  let t=0;(function tick(){x.clearRect(0,0,cv.width,cv.height);t++;
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.42;p.vx*=0.99;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-t/105);
+      if(p.g){x.font=p.s*1.7+'px sans-serif';x.textAlign='center';x.fillText(p.g,0,0);}
+      else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}x.restore();});
+    if(t<110)requestAnimationFrame(tick);else cv.remove();})();
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapText(x,text,cx,y,maxW,lh){
+  let line='',lines=[];
+  for(const ch of text){if(x.measureText(line+ch).width>maxW){lines.push(line);line=ch;}else line+=ch;}
+  lines.push(line);lines.forEach(function(l,i){x.fillText(l,cx,y+i*lh);});
+}
+</script>
+</body>
+</html>
