@@ -176,11 +176,11 @@ function drawPoster(){
   x.fillStyle='#d96c85';x.font='700 42px sans-serif';
   x.fillText('✨ 我的2027开运小动物是 ✨',540,185);
   const mascotImg=new Image();
-  mascotImg.onload=function(){x.drawImage(mascotImg,330,200,420,420);finishPoster();};
+  mascotImg.onload=function(){x.drawImage(mascotImg,345,192,390,390);finishPoster();};
   mascotImg.onerror=function(){x.font='300px sans-serif';x.fillText(r.emoji,540,510);finishPoster();};
   mascotImg.src=MASCOT_IMGS[RESULTS.indexOf(r)];
-  x.fillStyle='#4a3428';x.font='800 104px sans-serif';x.fillText(r.name,540,640);
   function finishPoster(){
+  x.fillStyle='#4a3428';x.font='800 104px sans-serif';x.fillText(r.name,540,640);
   // 稀有度徽章
   x.fillStyle='#f7a8bc';roundRect(x,290,668,500,74,37);x.fill();
   x.fillStyle='#fff';x.font='700 40px sans-serif';
